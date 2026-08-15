@@ -1,57 +1,83 @@
 # Data Model
 
 > Бизнес-смысл сущностей — см. docs/PRODUCT.md. Здесь — техническая схема.
+> Источник истины — `backend/src/api/<entity>/content-types/<entity>/schema.json`.
 
 ## Локали (i18n plugin)
-`uz` (основной, контент заполняется в первую очередь) / `ru` / `en`
+`uz` / `ru` / `en`
+
+Заведены все три, но по-разному: `en` Strapi создаёт сам при первом старте и она остаётся **дефолтной** (`plugin_i18n_default_locale = "en"`), а `ru` и `uz` досоздаёт bootstrap в `backend/src/index.ts` (массив `LOCALES_TO_ENSURE`). Контент заполняется в первую очередь на `uz`, но админка и REST без `?locale=` работают с `en`.
+
+## Общее для всех content-types
+
+- `draftAndPublish: true` — у каждой записи есть черновик и опубликованная версия. Это влияет и на API (нужен `status=published`, иначе контент не виден), и на семантику `unique` (см. ниже).
+- i18n включён на уровне типа и на каждом переводимом поле.
 
 ## Content Types
 
 ### Artwork
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
-| title | Text | ✅ | |
-| description | Long text / Rich text | ✅ | |
-| painted_year | Number | — | |
-| image | Media (single) | — | |
-| author | Relation → Author (many-to-one) | — | |
-| museum | Relation → Museum (many-to-one) | — | |
-| category | Relation → Category (many-to-one) | — | |
+| title | string | ✅ | required, **не** unique — названия картин могут совпадать |
+| description | richtext | ✅ | |
+| painted_year | integer | — | |
+| image | media (single) | — | `allowedTypes: ["images"]` |
+| author | relation manyToOne → Author | — | `inversedBy: artworks` |
+| museum | relation manyToOne → Museum | — | `inversedBy: artworks` |
+| category | relation manyToOne → Category | — | `inversedBy: artworks` |
 
 ### Author
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
-| name | Text | ✅ | |
-| bio | Long text | ✅ | |
-| country | Relation → Country (many-to-one) | — | |
+| name | string | ✅ | required, **unique** |
+| bio | text | ✅ | |
+| country | relation manyToOne → Country | — | `inversedBy: authors` |
+| artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: author` |
 
 ### Museum
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
-| name | Text | ✅ | |
-| city | Text | — | |
+| name | string | ✅ | required, **unique** |
+| city | string | — | |
+| artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: museum` |
 
 ### Category
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
-| name | Text | ✅ | уникальное — облегчает будущий bulk import |
+| name | string | ✅ | required, **unique** |
+| artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: category` |
 
 ### Country
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
-| name | Text | ✅ | уникальное — облегчает будущий bulk import |
+| name | string | ✅ | required, **unique** |
+| authors | relation oneToMany → Author | — | обратная сторона, `mappedBy: country` |
+
+## Как на самом деле работает `unique` в Strapi 5
+
+Важно понимать до реализации bulk-импорта — проверено на практике:
+
+- это **валидация на уровне приложения**, а не constraint в БД. Никакого unique-индекса на колонке `name` Postgres не создаёт (в таблицах только `*_pkey`, `*_documents_idx` и FK-индексы);
+- проверка ограничена **текущей локалью** — одно и то же имя в `uz` и в `ru` допустимо, и это правильное поведение для переводимых справочников;
+- проверка идёт **только среди опубликованных** записей, а для черновиков пропускается целиком.
+
+Практический вывод: `unique` — страховка от опечаток при ручном вводе, а не гарантия целостности. Импорт из Excel обязан сам искать существующую запись по `name` (с учётом локали) перед созданием новой.
 
 ## Инфраструктура
 
-- **Backend:** Strapi (headless CMS), TypeScript
+- **Backend:** Strapi 5.52.0 (headless CMS), TypeScript, Node 22
 - **DB:** PostgreSQL 16
 - **Оркестрация:** Docker Compose, сервисы:
-  - `strapi` — сама CMS, порт 1337, читает конфиг подключения из `backend/.env`
-  - `strapi_db` — Postgres, с healthcheck
+  - `strapi` — CMS, порт 1337, читает конфиг подключения из `backend/.env`, запускается командой `npm run develop`
+  - `strapi_db` — Postgres, с healthcheck; `strapi` стартует только после `service_healthy`
 - **Volumes:** `strapi_db_data` (данные БД), `strapi_uploads` (загруженные изображения)
-- **Важно:** код в `backend/` не проброшен как live volume в контейнер — после изменения схемы/кода нужен пересбор: `docker compose up --build -d`
+- **Важно:** код в `backend/` не проброшен как live volume в контейнер — после изменения схемы/кода нужен пересбор `docker compose up --build -d`. Как следствие, править content-types через админку нельзя: изменения останутся внутри контейнера и потеряются при пересборке.
 
-## Планируемое (не реализовано)
+### Прочая конфигурация
+- `config/plugins.ts`: политика загрузок — белый список MIME (изображения, видео, аудио, pdf, doc/docx, txt, csv) и чёрный список исполняемых типов; users-permissions с `jwtManagement: 'refresh'` и httpOnly-сессиями.
 
+## Не реализовано / предстоит
+
+- **Права публичного API не выданы.** Роли `public` не назначены `find`/`findOne` ни на один из пяти типов — REST отдаёт 403. Настраивается в админке (Settings → Users & Permissions → Roles → Public) и хранится в БД (`up_permissions`), в коде не сидится. Обязательно к выполнению перед фронтендом.
 - Frontend: Next.js + Tailwind + next-intl, роутинг `/uz /ru /en`
-- Bulk import: Excel → Artwork/Author/Museum/Category/Country, с поиском существующих записей по `name`
+- Bulk import: Excel → Artwork/Author/Museum/Category/Country, с поиском существующих записей по `name` (см. оговорку про `unique` выше)
