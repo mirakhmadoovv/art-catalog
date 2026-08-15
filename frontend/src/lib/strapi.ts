@@ -57,7 +57,19 @@ export type ArtworkFilters = {
   country?: string;
   museum?: string;
   technique?: string;
+  /** Подстрока: ищется в названии работы, имени автора и названии музея. */
+  search?: string;
 };
+
+export type Paginated<T> = {
+  items: T[];
+  page: number;
+  pageCount: number;
+  total: number;
+};
+
+/** Сколько работ на странице каталога. */
+export const PAGE_SIZE = 12;
 
 /** Абсолютный адрес картинки: Strapi отдаёт url относительным. */
 export function imageUrl(image: StrapiImage | null): string | null {
@@ -79,7 +91,14 @@ const ARTWORK_POPULATE: Record<string, string> = {
   "populate[image]": "true",
 };
 
-async function fetchStrapi<T>(path: string, params: Record<string, string>): Promise<T> {
+type StrapiMeta = {
+  pagination?: { page: number; pageCount: number; total: number };
+};
+
+async function fetchRaw<T>(
+  path: string,
+  params: Record<string, string>
+): Promise<{ data: T; meta: StrapiMeta }> {
   const query = new URLSearchParams(params).toString();
   const url = `${STRAPI_URL}/api/${path}?${query}`;
 
@@ -94,18 +113,24 @@ async function fetchStrapi<T>(path: string, params: Record<string, string>): Pro
     );
   }
 
-  const body = (await response.json()) as { data: T };
-  return body.data;
+  return (await response.json()) as { data: T; meta: StrapiMeta };
+}
+
+async function fetchStrapi<T>(path: string, params: Record<string, string>): Promise<T> {
+  const { data } = await fetchRaw<T>(path, params);
+  return data;
 }
 
 export async function getArtworks(
   locale: string,
-  filters: ArtworkFilters = {}
-): Promise<Artwork[]> {
+  filters: ArtworkFilters = {},
+  page = 1
+): Promise<Paginated<Artwork>> {
   const params: Record<string, string> = {
     locale,
     sort: "painted_year:asc",
-    "pagination[pageSize]": "100",
+    "pagination[page]": String(Math.max(1, page)),
+    "pagination[pageSize]": String(PAGE_SIZE),
     ...ARTWORK_POPULATE,
   };
 
@@ -115,7 +140,22 @@ export async function getArtworks(
   // Страна привязана к автору, а не к работе — фильтруем через связь.
   if (filters.country) params["filters[author][country][slug][$eq]"] = filters.country;
 
-  return fetchStrapi<Artwork[]>("artworks", params);
+  // Поиск: одна подстрока по трём полям сразу. $or — массив условий, каждое
+  // со своим индексом; регистронезависимое совпадение даёт $containsi.
+  const search = filters.search?.trim();
+  if (search) {
+    params["filters[$or][0][title][$containsi]"] = search;
+    params["filters[$or][1][author][name][$containsi]"] = search;
+    params["filters[$or][2][museum][name][$containsi]"] = search;
+  }
+
+  const { data, meta } = await fetchRaw<Artwork[]>("artworks", params);
+  return {
+    items: data,
+    page: meta.pagination?.page ?? 1,
+    pageCount: meta.pagination?.pageCount ?? 1,
+    total: meta.pagination?.total ?? data.length,
+  };
 }
 
 export async function getArtwork(locale: string, slug: string): Promise<Artwork | null> {

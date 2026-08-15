@@ -5,15 +5,26 @@ import type { ArtworkFilters, Facets } from "@/lib/strapi";
 const GROUPS = ["category", "country", "museum", "technique"] as const;
 type Group = (typeof GROUPS)[number];
 
-/** Ссылка на тот же каталог с изменённым одним фильтром. */
+/**
+ * Ссылка на тот же каталог с переключённым одним фильтром.
+ * Поисковый запрос сохраняется, номер страницы — намеренно нет: после смены
+ * фильтра выборка другая, и старая страница может оказаться за пределами.
+ */
 function hrefWith(active: ArtworkFilters, group: Group, slug: string | null) {
-  const next: Record<string, string> = { ...active } as Record<string, string>;
-  if (slug === null || next[group] === slug) {
-    delete next[group];
-  } else {
-    next[group] = slug;
+  const next = new URLSearchParams();
+  for (const key of GROUPS) {
+    const value = active[key];
+    if (value) next.set(key, value);
   }
-  const query = new URLSearchParams(next).toString();
+  if (active.search) next.set("q", active.search);
+
+  if (slug === null || active[group] === slug) {
+    next.delete(group);
+  } else {
+    next.set(group, slug);
+  }
+
+  const query = next.toString();
   return query ? `/?${query}` : "/";
 }
 
@@ -29,7 +40,7 @@ export async function FacetFilters({
   active: ArtworkFilters;
 }) {
   const t = await getTranslations();
-  const hasAny = GROUPS.some((group) => active[group]);
+  const hasAny = GROUPS.some((group) => active[group]) || Boolean(active.search);
 
   return (
     <aside style={{ display: "grid", gap: "var(--sp-5)" }}>
