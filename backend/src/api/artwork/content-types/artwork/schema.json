@@ -25,6 +25,15 @@
         }
       }
     },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "description": {
       "type": "richtext",
       "pluginOptions": {
@@ -35,6 +44,12 @@
     },
     "painted_year": {
       "type": "integer"
+    },
+    "height_cm": {
+      "type": "decimal"
+    },
+    "width_cm": {
+      "type": "decimal"
     },
     "image": {
       "type": "media",
@@ -58,6 +73,12 @@
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::category.category",
+      "inversedBy": "artworks"
+    },
+    "technique": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::technique.technique",
       "inversedBy": "artworks"
     }
   }

@@ -20,6 +20,13 @@ const LOCALE = 'uz';
 const DATA = require('./seed-data.json');
 const IMAGE_CACHE = path.join(process.cwd(), '.tmp', 'seed-images');
 
+// По умолчанию скрипт только досоздаёт недостающее и НИКОГДА не трогает
+// существующие записи — чтобы правки, сделанные вручную через админку,
+// не затирались. Флаг --update включает перезапись полей из seed-data.json
+// (нужен, например, когда в схему добавили поля и надо их дозаполнить):
+//   docker compose exec strapi npm run seed -- --update
+const UPDATE_MODE = process.argv.includes('--update');
+
 const log = (msg) => console.log(`[seed] ${msg}`);
 
 // Wikimedia требует опознаваемый User-Agent и режет анонимные пачки запросов
@@ -98,7 +105,10 @@ async function download(url, destination, attempts = 4) {
   throw new Error(`Не удалось скачать ${url}`);
 }
 
-/** Находит запись по фильтру или создаёт её. Возвращает { doc, created }. */
+/**
+ * Находит запись по фильтру, создаёт или (в режиме --update) обновляет.
+ * Возвращает { doc, action } где action — 'created' | 'updated' | 'skipped'.
+ */
 async function findOrCreate(strapi, uid, filters, data) {
   const [existing] = await strapi.documents(uid).findMany({
     filters,
@@ -108,7 +118,16 @@ async function findOrCreate(strapi, uid, filters, data) {
   });
 
   if (existing) {
-    return { doc: existing, created: false };
+    if (!UPDATE_MODE) {
+      return { doc: existing, action: 'skipped' };
+    }
+    const doc = await strapi.documents(uid).update({
+      documentId: existing.documentId,
+      data,
+      locale: LOCALE,
+      status: 'published',
+    });
+    return { doc: doc || existing, action: 'updated' };
   }
 
   const doc = await strapi.documents(uid).create({
@@ -117,7 +136,7 @@ async function findOrCreate(strapi, uid, filters, data) {
     status: 'published',
   });
 
-  return { doc, created: true };
+  return { doc, action: 'created' };
 }
 
 /** Заливает картинку в медиатеку Strapi и возвращает её id. */
@@ -155,59 +174,42 @@ async function uploadImage(strapi, image) {
 }
 
 async function seed(strapi) {
-  const stats = { created: 0, skipped: 0 };
-  const track = (created) => (created ? stats.created++ : stats.skipped++);
+  const stats = { created: 0, updated: 0, skipped: 0 };
+  const track = (action) => stats[action]++;
+
+  /** Заливает справочник целиком и возвращает Map<name, documentId>. */
+  const seedReference = async (uid, items, label) => {
+    const byName = new Map();
+    for (const item of items) {
+      const { doc, action } = await findOrCreate(strapi, uid, { name: item.name }, item);
+      byName.set(item.name, doc.documentId);
+      track(action);
+    }
+    log(`${label}: ${byName.size}`);
+    return byName;
+  };
 
   // Справочники идут первыми: на них ссылаются авторы и картины.
-  const countries = new Map();
-  for (const country of DATA.countries) {
-    const { doc, created } = await findOrCreate(
-      strapi,
-      'api::country.country',
-      { name: country.name },
-      country
-    );
-    countries.set(country.name, doc.documentId);
-    track(created);
-  }
-  log(`страны: ${countries.size}`);
-
-  const museums = new Map();
-  for (const museum of DATA.museums) {
-    const { doc, created } = await findOrCreate(
-      strapi,
-      'api::museum.museum',
-      { name: museum.name },
-      museum
-    );
-    museums.set(museum.name, doc.documentId);
-    track(created);
-  }
-  log(`музеи: ${museums.size}`);
-
-  const categories = new Map();
-  for (const category of DATA.categories) {
-    const { doc, created } = await findOrCreate(
-      strapi,
-      'api::category.category',
-      { name: category.name },
-      category
-    );
-    categories.set(category.name, doc.documentId);
-    track(created);
-  }
-  log(`категории: ${categories.size}`);
+  const countries = await seedReference('api::country.country', DATA.countries, 'страны');
+  const museums = await seedReference('api::museum.museum', DATA.museums, 'музеи');
+  const categories = await seedReference('api::category.category', DATA.categories, 'категории');
+  const techniques = await seedReference('api::technique.technique', DATA.techniques, 'техники');
 
   const authors = new Map();
   for (const author of DATA.authors) {
-    const { doc, created } = await findOrCreate(
+    const { doc, action } = await findOrCreate(
       strapi,
       'api::author.author',
       { name: author.name },
-      { name: author.name, bio: author.bio, country: countries.get(author.country) }
+      {
+        name: author.name,
+        slug: author.slug,
+        bio: author.bio,
+        country: countries.get(author.country),
+      }
     );
     authors.set(author.name, doc.documentId);
-    track(created);
+    track(action);
   }
   log(`авторы: ${authors.size}`);
 
@@ -219,28 +221,43 @@ async function seed(strapi) {
       limit: 1,
     });
 
+    const fields = {
+      title: artwork.title,
+      slug: artwork.slug,
+      description: artwork.description,
+      painted_year: artwork.painted_year,
+      height_cm: artwork.height_cm,
+      width_cm: artwork.width_cm,
+      author: authors.get(artwork.author),
+      museum: museums.get(artwork.museum),
+      category: categories.get(artwork.category),
+      technique: techniques.get(artwork.technique),
+    };
+
     if (existing) {
-      stats.skipped++;
+      if (!UPDATE_MODE) {
+        track('skipped');
+        continue;
+      }
+      // Изображение уже привязано — заново не заливаем.
+      await strapi.documents('api::artwork.artwork').update({
+        documentId: existing.documentId,
+        data: fields,
+        locale: LOCALE,
+        status: 'published',
+      });
+      track('updated');
+      log(`  обновлена «${artwork.title}»`);
       continue;
     }
 
     const image = await uploadImage(strapi, artwork.image);
-
     await strapi.documents('api::artwork.artwork').create({
-      data: {
-        title: artwork.title,
-        description: artwork.description,
-        painted_year: artwork.painted_year,
-        author: authors.get(artwork.author),
-        museum: museums.get(artwork.museum),
-        category: categories.get(artwork.category),
-        image: image.id,
-      },
+      data: { ...fields, image: image.id },
       locale: LOCALE,
       status: 'published',
     });
-
-    stats.created++;
+    track('created');
     log(`  картина «${artwork.title}»`);
   }
   log(`картины: ${DATA.artworks.length}`);
@@ -255,7 +272,10 @@ async function seed(strapi) {
 
   try {
     const stats = await seed(app);
-    log(`готово — создано: ${stats.created}, уже было: ${stats.skipped}`);
+    log(
+      `готово${UPDATE_MODE ? ' (режим --update)' : ''} — создано: ${stats.created}, ` +
+        `обновлено: ${stats.updated}, без изменений: ${stats.skipped}`
+    );
   } finally {
     await app.destroy();
   }

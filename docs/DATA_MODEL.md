@@ -8,7 +8,7 @@
 `backend/src/index.ts` при каждом старте доводит окружение до нужного состояния — идемпотентно, повторный запуск ничего не дублирует:
 
 - **Локали** `ru` и `uz` (`ensureLocales`). `en` создаёт сам Strapi.
-- **Права публичной роли** (`ensurePublicReadPermissions`): `find` и `findOne` на все пять типов, то есть 10 разрешений. Записи (`create`/`update`/`delete`) анониму не выдаются сознательно.
+- **Права публичной роли** (`ensurePublicReadPermissions`): `find` и `findOne` на все шесть типов, то есть 12 разрешений. Записи (`create`/`update`/`delete`) анониму не выдаются сознательно. Добавили новый content-type — допишите его в `PUBLIC_READABLE_TYPES`, права выдадутся при следующем старте.
 
 Права users-permissions хранятся в БД (`up_permissions` + `up_permissions_role_lnk`), а не в коде, поэтому при пересоздании тома `strapi_db_data` они пропали бы. Сидинг в bootstrap делает клон репозитория рабочим сразу, без похода в админку.
 
@@ -28,17 +28,22 @@
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
 | title | string | ✅ | required, **не** unique — названия картин могут совпадать |
+| slug | uid (targetField `title`) | ✅ | для URL вида `/uz/asarlar/urush-apofeozi` |
 | description | richtext | ✅ | |
 | painted_year | integer | — | |
+| height_cm | decimal | — | высота полотна |
+| width_cm | decimal | — | ширина полотна |
 | image | media (single) | — | `allowedTypes: ["images"]` |
 | author | relation manyToOne → Author | — | `inversedBy: artworks` |
 | museum | relation manyToOne → Museum | — | `inversedBy: artworks` |
 | category | relation manyToOne → Category | — | `inversedBy: artworks` |
+| technique | relation manyToOne → Technique | — | `inversedBy: artworks` |
 
 ### Author
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
 | name | string | ✅ | required, **unique** |
+| slug | uid (targetField `name`) | ✅ | для URL фильтра по автору |
 | bio | text | ✅ | |
 | country | relation manyToOne → Country | — | `inversedBy: authors` |
 | artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: author` |
@@ -47,6 +52,7 @@
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
 | name | string | ✅ | required, **unique** |
+| slug | uid (targetField `name`) | ✅ | для URL фильтра по музею |
 | city | string | — | |
 | artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: museum` |
 
@@ -54,13 +60,47 @@
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
 | name | string | ✅ | required, **unique** |
+| slug | uid (targetField `name`) | ✅ | для URL фильтра по жанру |
 | artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: category` |
+
+### Technique
+Техника исполнения — холст/масло, гравюра на дереве и т.п. Выделена в справочник по той же причине, что и остальные: переводится на три языка, переиспользуется многими картинами и служит фильтром. Заодно честно разделяет живопись и печатную графику (напр. «Большая волна» Хокусая — гравюра, а не картина).
+
+| Поле | Тип | i18n | Примечание |
+|---|---|---|---|
+| name | string | ✅ | required, **unique** |
+| slug | uid (targetField `name`) | ✅ | для URL фильтра по технике |
+| artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: technique` |
 
 ### Country
 | Поле | Тип | i18n | Примечание |
 |---|---|---|---|
 | name | string | ✅ | required, **unique** |
+| slug | uid (targetField `name`) | ✅ | для URL фильтра по стране |
 | authors | relation oneToMany → Author | — | обратная сторона, `mappedBy: country` |
+
+## Запросы, которые понадобятся витрине
+
+Все проверены на живых данных. Обратите внимание: без явного `populate` связи и картинка приходят пустыми, а без `locale=uz` вернётся выборка по дефолтной `en`, то есть пустая.
+
+```
+# карточка по слагу
+/api/artworks?locale=uz&filters[slug][$eq]=urush-apofeozi
+
+# фильтры витрины
+/api/artworks?locale=uz&filters[category][slug][$eq]=realizm
+/api/artworks?locale=uz&filters[technique][slug][$eq]=yogoch-bosma
+/api/artworks?locale=uz&filters[museum][slug][$eq]=marmottan-mone-muzeyi
+/api/artworks?locale=uz&filters[author][country][slug][$eq]=rossiya   # через связь автора
+
+# все работы автора
+/api/artworks?locale=uz&filters[author][slug][$eq]=vasiliy-vereshchagin
+
+# полный набор связей для карточки
+/api/artworks?locale=uz&populate[author][populate][country]=true&populate[museum]=true&populate[category]=true&populate[technique]=true&populate[image]=true
+```
+
+Полнотекстовый поиск не делался: на текущем объёме он не нужен, а когда понадобится — это отдельная задача (`filters[title][$containsi]=` как минимальный вариант).
 
 ## Как на самом деле работает `unique` в Strapi 5
 

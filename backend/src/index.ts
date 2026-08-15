@@ -8,7 +8,14 @@ const LOCALES_TO_ENSURE = [
 // Витрина каталога читает контент анонимно, поэтому публичной роли нужны
 // только find (список) и findOne (карточка). Создание, изменение и удаление
 // остаются исключительно за админкой — здесь их быть не должно.
-const PUBLIC_READABLE_TYPES = ['artwork', 'author', 'museum', 'category', 'country'];
+const PUBLIC_READABLE_TYPES = [
+  'artwork',
+  'author',
+  'museum',
+  'category',
+  'country',
+  'technique',
+];
 const PUBLIC_ALLOWED_ACTIONS = ['find', 'findOne'];
 
 /**

@@ -1,46 +1,55 @@
 {
-  "_note": "Стартовый контент каталога на узбекском. Изображения — только общественное достояние с Wikimedia Commons; ссылка и обоснование PD указаны у каждой картины. Тексты на uz нуждаются в вычитке носителем.",
+  "_note": "Стартовый контент каталога на узбекском. Изображения — только общественное достояние с Wikimedia Commons; ссылка и обоснование PD указаны у каждой картины. Размеры (height_cm x width_cm) сверены с Wikipedia. Тексты на uz нуждаются в вычитке носителем.",
 
   "countries": [
-    { "name": "Rossiya" },
-    { "name": "Niderlandiya" },
-    { "name": "Yaponiya" },
-    { "name": "Fransiya" }
+    { "name": "Rossiya", "slug": "rossiya" },
+    { "name": "Niderlandiya", "slug": "niderlandiya" },
+    { "name": "Yaponiya", "slug": "yaponiya" },
+    { "name": "Fransiya", "slug": "fransiya" }
   ],
 
   "museums": [
-    { "name": "Davlat Tretyakov galereyasi", "city": "Moskva" },
-    { "name": "Zamonaviy san'at muzeyi (MoMA)", "city": "Nyu-York" },
-    { "name": "Metropoliten san'at muzeyi", "city": "Nyu-York" },
-    { "name": "Marmottan Mone muzeyi", "city": "Parij" }
+    { "name": "Davlat Tretyakov galereyasi", "slug": "davlat-tretyakov-galereyasi", "city": "Moskva" },
+    { "name": "Zamonaviy san'at muzeyi (MoMA)", "slug": "zamonaviy-sanat-muzeyi-moma", "city": "Nyu-York" },
+    { "name": "Metropoliten san'at muzeyi", "slug": "metropoliten-sanat-muzeyi", "city": "Nyu-York" },
+    { "name": "Marmottan Mone muzeyi", "slug": "marmottan-mone-muzeyi", "city": "Parij" }
   ],
 
   "categories": [
-    { "name": "Realizm" },
-    { "name": "Orientalizm" },
-    { "name": "Postimpressionizm" },
-    { "name": "Ukiyo-e" },
-    { "name": "Impressionizm" }
+    { "name": "Realizm", "slug": "realizm" },
+    { "name": "Orientalizm", "slug": "orientalizm" },
+    { "name": "Postimpressionizm", "slug": "postimpressionizm" },
+    { "name": "Ukiyo-e", "slug": "ukiyo-e" },
+    { "name": "Impressionizm", "slug": "impressionizm" }
+  ],
+
+  "techniques": [
+    { "name": "Moybo'yoq, xolst", "slug": "moyboyoq-xolst" },
+    { "name": "Yog'och bosma", "slug": "yogoch-bosma" }
   ],
 
   "authors": [
     {
       "name": "Vasiliy Vereshchagin",
+      "slug": "vasiliy-vereshchagin",
       "country": "Rossiya",
       "bio": "Rus rassomi va sayyohi. Urushni qahramonlik sifatida emas, uning haqiqiy shafqatsizligi bilan tasvirlagan. 1867–1870-yillardagi Markaziy Osiyo safarlari asosida Turkiston turkumini yaratgan. 1904-yilda Port-Arturda «Petropavlovsk» kemasi bilan birga halok bo'lgan."
     },
     {
       "name": "Vinsent van Gog",
+      "slug": "vinsent-van-gog",
       "country": "Niderlandiya",
       "bio": "Niderlandiyalik postimpressionist rassom. O'n yildan sal ko'proq vaqt ichida 2100 ga yaqin asar yaratgan, ularning aksariyati hayotining so'nggi ikki yiliga to'g'ri keladi. Tirikligida deyarli e'tirof etilmagan."
     },
     {
       "name": "Katsusika Hokusay",
+      "slug": "katsusika-hokusay",
       "country": "Yaponiya",
       "bio": "Edo davrining yaponiyalik ukiyo-e rassomi va yog'och o'ymakor bosma ustasi. «Fudzining o'ttiz olti manzarasi» turkumi bilan mashhur — uni yetmish yoshdan oshganida yaratgan."
     },
     {
       "name": "Klod Mone",
+      "slug": "klod-mone",
       "country": "Fransiya",
       "bio": "Fransuz rassomi, impressionizm asoschilaridan biri. Bir xil manzarani turli yorug'lik va turli fasllarda qayta-qayta chizish uslubi bilan tanilgan."
     }
@@ -49,10 +58,14 @@
   "artworks": [
     {
       "title": "Urush apofeozi",
+      "slug": "urush-apofeozi",
       "painted_year": 1871,
+      "height_cm": 127,
+      "width_cm": 197,
       "author": "Vasiliy Vereshchagin",
       "museum": "Davlat Tretyakov galereyasi",
       "category": "Realizm",
+      "technique": "Moybo'yoq, xolst",
       "description": "Vereshchaginning eng mashhur asari: cho'l o'rtasida qoldirilgan bosh suyaklari uyumi va uning tepasida aylanayotgan qarg'alar. Rassom ramkaga «Barcha buyuk fotihlarga — o'tmishdagilarga, bugungilarga va kelajakdagilarga» degan bag'ishlovni yozib qoldirgan. Turkiston turkumining bir qismi.",
       "image": {
         "file_name": "vereshchagin-apotheosis-of-war-1871.jpg",
@@ -63,10 +76,14 @@
     },
     {
       "title": "Temur darvozalari (Tamerlan)",
+      "slug": "temur-darvozalari",
       "painted_year": 1872,
+      "height_cm": 213,
+      "width_cm": 168,
       "author": "Vasiliy Vereshchagin",
       "museum": "Davlat Tretyakov galereyasi",
       "category": "Orientalizm",
+      "technique": "Moybo'yoq, xolst",
       "description": "Ikki soqchi qo'riqlayotgan naqshinkor yog'och darvoza. Vereshchagin uni Markaziy Osiyo safarlari chog'ida ko'rgan me'moriy naqshlar asosida chizgan. Asar Sharq bezak san'atini yevropacha realistik uslubda ko'rsatadi.",
       "image": {
         "file_name": "vereshchagin-doors-of-timur-1872.jpg",
@@ -77,10 +94,14 @@
     },
     {
       "title": "Qal'a devori oldida. «Kirsinlar»",
+      "slug": "qala-devori-oldida-kirsinlar",
       "painted_year": 1871,
+      "height_cm": 96,
+      "width_cm": 162.2,
       "author": "Vasiliy Vereshchagin",
       "museum": "Davlat Tretyakov galereyasi",
       "category": "Realizm",
+      "technique": "Moybo'yoq, xolst",
       "description": "Qal'a devori ortida dushmanni kutayotgan askarlar. Asar 1868-yilgi Samarqand voqealariga bag'ishlangan va Turkiston turkumiga kiradi. Tretyakov uni 1874-yilda rassomning o'zidan sotib olgan.",
       "image": {
         "file_name": "vereshchagin-at-the-fortress-wall-1871.jpg",
@@ -91,10 +112,14 @@
     },
     {
       "title": "Yulduzli tun",
+      "slug": "yulduzli-tun",
       "painted_year": 1889,
+      "height_cm": 73.7,
+      "width_cm": 92.1,
       "author": "Vinsent van Gog",
       "museum": "Zamonaviy san'at muzeyi (MoMA)",
       "category": "Postimpressionizm",
+      "technique": "Moybo'yoq, xolst",
       "description": "Van Gog bu manzarani Sen-Remi-de-Provansdagi shifoxona xonasi derazasidan ko'rgan tonggi osmon asosida chizgan. Aylanma yulduzlar va alangaga o'xshash sarv daraxti rassomning eng taniqli obrazlariga aylangan.",
       "image": {
         "file_name": "van-gogh-starry-night-1889.jpg",
@@ -105,10 +130,14 @@
     },
     {
       "title": "Kanagava sohilidagi ulkan to'lqin",
+      "slug": "kanagava-sohilidagi-ulkan-tolqin",
       "painted_year": 1831,
+      "height_cm": 25.1,
+      "width_cm": 37.8,
       "author": "Katsusika Hokusay",
       "museum": "Metropoliten san'at muzeyi",
       "category": "Ukiyo-e",
+      "technique": "Yog'och bosma",
       "description": "«Fudzining o'ttiz olti manzarasi» turkumidagi eng mashhur bosma asar. Ulkan to'lqin ostida uchta qayiq, uzoqda esa Fudzi tog'i ko'rinadi. Diqqat: bu moybo'yoq surat emas, yog'och o'ymakorlik usulidagi bosma nashr.",
       "image": {
         "file_name": "hokusai-great-wave-1831.jpg",
@@ -119,10 +148,14 @@
     },
     {
       "title": "Taassurot. Quyosh chiqishi",
+      "slug": "taassurot-quyosh-chiqishi",
       "painted_year": 1872,
+      "height_cm": 48,
+      "width_cm": 63,
       "author": "Klod Mone",
       "museum": "Marmottan Mone muzeyi",
       "category": "Impressionizm",
+      "technique": "Moybo'yoq, xolst",
       "description": "Le-Havr portida tong. Aynan shu asar nomidan «impressionizm» atamasi kelib chiqqan: 1874-yilgi ko'rgazmadan so'ng tanqidchi uni masxara ma'nosida ishlatgan, keyinchalik nom butun oqimga mustahkam o'rnashib qolgan.",
       "image": {
         "file_name": "monet-impression-sunrise-1872.jpg",
