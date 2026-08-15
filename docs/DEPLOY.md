@@ -177,6 +177,40 @@ docker compose -f docker-compose.prod.yml up -d
 docker compose -f docker-compose.prod.yml ps
 ```
 
+### Если сервер в России: сеть работает избирательно
+
+Проверено на живой машине — эти ограничения не чинятся конфигурацией:
+
+| Что | Как себя ведёт |
+|---|---|
+| `github.com`, `ghcr.io` с сервера | недоступны, поэтому реестр — Docker Hub |
+| SSH из GitHub Actions на сервер | не проходит, автодеплой не работает |
+| Проверка домена Let's Encrypt | не проходит, HTTPS автоматически не выпустить |
+| `upload.wikimedia.org` по IPv4 | работает примерно раз из трёх |
+| То же по IPv6 | стабильно |
+
+Последнее важно для сидинга: **у контейнеров Docker по умолчанию нет IPv6**,
+поэтому сидер, скачивая картинки изнутри контейнера, упирается в ненадёжный
+IPv4. Обход — скачать их заранее на хосте и подсунуть контейнеру как готовый
+кеш, тогда в сеть он не пойдёт вовсе:
+
+```bash
+cd /opt/art-catalog
+mkdir -p seed-images
+# images.tsv — две колонки через табуляцию: имя файла и ссылка.
+# Собирается из seed-data.json:
+#   node -e "require('./backend/scripts/seed-data.json').artworks
+#     .forEach(a=>console.log(a.image.file_name+'\t'+a.image.url))"
+while IFS=$'\t' read -r name url; do
+  [ -s "seed-images/$name" ] || curl -sSL --max-time 90 \
+    -A "art-catalog-seed/1.0" -o "seed-images/$name" "$url"
+done < images.tsv
+```
+
+Сотня картинок так забирается меньше чем за минуту. Дальше каталог заливается
+с примонтированным кешем (см. следующий пункт, добавьте к команде
+`-v /opt/art-catalog/seed-images:/opt/app/.tmp/seed-images`).
+
 ### Наполнить каталог
 
 База поднимется пустой. **Сидер поднимает ещё один экземпляр Strapi**, а два

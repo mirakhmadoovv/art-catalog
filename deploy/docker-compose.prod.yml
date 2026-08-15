@@ -51,7 +51,7 @@ services:
       - '80:80'
       - '443:443'
     environment:
-      API_DOMAIN: ${API_DOMAIN}
+      SITE_ADDRESS: ${SITE_ADDRESS}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       # Здесь Caddy хранит выпущенные сертификаты. Без тома он будет

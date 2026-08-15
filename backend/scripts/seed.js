@@ -55,6 +55,9 @@ const REQUEST_HEADERS = {
   'Accept-Language': 'en-US,en;q=0.9',
 };
 const RETRY_STATUSES = new Set([429, 503]);
+// Ответ должен прийти за это время, иначе попытка считается провалившейся
+// и уходит в повтор. Без ограничения зависшее соединение висит вечно.
+const REQUEST_TIMEOUT_MS = 30000;
 // Однопоточный клиент с опознаваемым UA примерно на 1 запрос в секунду
 // укладывается в ожидания Wikimedia. Сотня картинок скачивается один раз,
 // дальше берётся из кеша.
@@ -199,11 +202,18 @@ const mimeFor = (image) =>
  * Загрузка изображений
  * ------------------------------------------------------------------ */
 
-/** Одна попытка скачивания. */
+/**
+ * Одна попытка скачивания.
+ *
+ * Таймаут обязателен: https.get без него ждёт ответа бесконечно, и одно
+ * зависшее соединение останавливает весь сидинг — повторы не срабатывают,
+ * потому что попытка формально не завершилась. Проверено на сервере, где
+ * маршрут до Wikimedia работал через раз.
+ */
 function fetchToFile(url, destination) {
   return new Promise((resolve, reject) => {
     const request = (targetUrl, redirectsLeft) => {
-      https
+      const req = https
         .get(targetUrl, { headers: REQUEST_HEADERS }, (response) => {
           const { statusCode, headers } = response;
 
@@ -235,6 +245,10 @@ function fetchToFile(url, destination) {
           file.on('error', (err) => fs.unlink(destination, () => reject(err)));
         })
         .on('error', reject);
+
+      req.setTimeout(REQUEST_TIMEOUT_MS, () => {
+        req.destroy(new Error(`нет ответа за ${REQUEST_TIMEOUT_MS / 1000} c: ${targetUrl}`));
+      });
     };
 
     request(url, 5);
@@ -252,10 +266,14 @@ async function download(url, destination, attempts = 5) {
       await fetchToFile(url, destination);
       return { path: destination, cached: false };
     } catch (error) {
-      const canRetry = RETRY_STATUSES.has(error.statusCode) && attempt < attempts;
+      // Повторяем и на кодах Wikimedia, и на обрывах с таймаутами:
+      // маршрут до upload.wikimedia.org бывает нестабильным, и отказ
+      // одной попытки не должен стоить всей картины.
+      const isNetworkError = error.statusCode === undefined;
+      const canRetry = (RETRY_STATUSES.has(error.statusCode) || isNetworkError) && attempt < attempts;
       if (!canRetry) throw error;
-      const waitMs = (error.retryAfter ? error.retryAfter * 1000 : 0) || attempt * 15000;
-      log(`  ${error.statusCode} от Wikimedia, повтор через ${waitMs / 1000} c (попытка ${attempt}/${attempts - 1})`);
+      const waitMs = (error.retryAfter ? error.retryAfter * 1000 : 0) || attempt * 5000;
+      log(`  ${error.statusCode ?? 'сбой связи'}: ${error.message.slice(0, 60)} — повтор через ${waitMs / 1000} c (${attempt}/${attempts - 1})`);
       await sleep(waitMs);
     }
   }
@@ -275,6 +293,7 @@ async function uploadImage(strapi, image) {
   fs.mkdirSync(IMAGE_CACHE, { recursive: true });
   const localPath = path.join(IMAGE_CACHE, image.file_name);
   const { cached } = await download(image.url, localPath);
+  log(`  изображение ${image.file_name} ${cached ? '(из кеша)' : '(скачано)'}`);
 
   // Не долбим Wikimedia пачкой запросов подряд.
   if (!cached) await sleep(PAUSE_BETWEEN_DOWNLOADS_MS);
