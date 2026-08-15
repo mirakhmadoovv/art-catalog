@@ -1,0 +1,60 @@
+:root{
+/* ── Base: espresso / near-black ground ─────────────────────────── */
+--ink-1000:#070504;--ink-900:#0B0907;--espresso-800:#14100C;--espresso-700:#1C1712;
+--espresso-600:#241D17;--espresso-500:#2E251D;--umber-400:#3C3025;--umber-300:#4E3F30;
+
+/* ── Parchment: text + paper tints ──────────────────────────────── */
+--parchment-50:#FBF6EC;--parchment-100:#F1E8D8;--parchment-200:#E2D5BE;
+--parchment-300:#C9B99C;--parchment-400:#A6957A;--parchment-500:#7E7059;
+
+/* ── Oxblood: primary accent ────────────────────────────────────── */
+--oxblood-900:#2B080C;--oxblood-800:#3E0D13;--oxblood-700:#55131C;
+--oxblood-600:#6E1A25;--oxblood-500:#8C2331;--oxblood-400:#A93B48;
+
+/* ── Brass: gilding + highlight ─────────────────────────────────── */
+--brass-700:#7A5E19;--brass-600:#9C7A22;--brass-500:#C09A33;--brass-400:#D4B457;
+--brass-300:#E3CB88;--brass-200:#F0E0B4;
+
+/* ── Semantic hues (museum-plate palette, desaturated) ──────────── */
+--verdigris-500:#4E7F6B;--lapis-500:#3F5C87;--amber-500:#C08A2E;--rust-500:#A8452F;
+
+/* ── Surfaces ───────────────────────────────────────────────────── */
+--surface-page:var(--ink-900);
+--surface-raised:var(--espresso-700);
+--surface-card:var(--espresso-800);
+--surface-inset:var(--ink-1000);
+--surface-overlay:rgba(7,5,4,.86);
+--surface-scrim:linear-gradient(180deg,rgba(7,5,4,0) 0%,rgba(7,5,4,.72) 58%,rgba(7,5,4,.96) 100%); /* @kind color */
+
+/* ── Text ───────────────────────────────────────────────────────── */
+--text-display:var(--parchment-100);
+--text-body:var(--parchment-200);
+--text-muted:var(--parchment-400);
+--text-faint:var(--parchment-500);
+--text-on-accent:var(--parchment-50);
+--text-accent:var(--brass-400);
+--text-link:var(--brass-400);
+--text-link-hover:var(--brass-200);
+
+/* ── Lines & gilding ────────────────────────────────────────────── */
+--line-hairline:rgba(226,213,190,.12);
+--line-soft:rgba(226,213,190,.20);
+--line-strong:rgba(226,213,190,.34);
+--gild-line:rgba(192,154,51,.42);
+--gild-line-strong:rgba(212,180,87,.78);
+--gild-gradient:linear-gradient(150deg,#7A5E19 0%,#E3CB88 26%,#C09A33 52%,#F0E0B4 74%,#8A6A1E 100%); /* @kind color */
+
+/* ── Accent roles ───────────────────────────────────────────────── */
+--accent:var(--oxblood-600);
+--accent-hover:var(--oxblood-500);
+--accent-press:var(--oxblood-700);
+--accent-quiet:rgba(140,35,49,.18);
+--focus-ring:var(--brass-400);
+
+/* ── Status ─────────────────────────────────────────────────────── */
+--status-ok:var(--verdigris-500);--status-info:var(--lapis-500);
+--status-warn:var(--amber-500);--status-danger:var(--rust-500);
+
+/* ── Warm light (hover glow) ────────────────────────────────────── */
+--glow-warm:radial-gradient(120% 90% at 50% 0%,rgba(212,180,87,.16) 0%,rgba(212,180,87,0) 62%); /* @kind color */
+}

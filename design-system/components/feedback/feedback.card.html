@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Feedback" subtitle="Dialog, empty state, tooltip" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{padding:24px;background:var(--surface-page)}.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px}.lbl{font:var(--type-label);text-transform:uppercase;letter-spacing:var(--ls-eyebrow);color:var(--text-faint);width:100%;margin-bottom:2px}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Dialog, EmptyState, Tooltip, Button, IconButton } = window.DesignSystem_9b75da || {};
+function Demo(){return(<div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:18,alignItems:'start'}}>
+<div><span className="lbl">Dialog</span>
+<div style={{position:'relative',height:250,overflow:'hidden',border:'1px solid var(--line-hairline)'}}>
+<div style={{position:'absolute',inset:0}}>
+<Dialog eyebrow="Запрос" title="Изображение высокого разрешения" width={300} onClose={()=>{}}
+ footer={<><Button variant="ghost" size="sm">Отмена</Button><Button size="sm">Отправить</Button></>}
+ style={{position:'relative'}}>
+<p style={{margin:0,fontSize:'var(--fs-body-sm)'}}>Файл 8000 × 6000 px будет отправлен на вашу почту в течение суток.</p>
+</Dialog></div></div></div>
+<div><span className="lbl">EmptyState / Tooltip</span>
+<EmptyState title="Ничего не найдено" body="Измените фильтры или ищите по инвентарному номеру."
+ action={<Button variant="gilded" size="sm">Сбросить</Button>} style={{padding:'28px 20px'}}/>
+<div style={{marginTop:16,display:'flex',gap:12}}>
+<Tooltip label="Сравнить"><IconButton icon="columns-2" label="Сравнить"/></Tooltip>
+<Tooltip label="Скачать" side="bottom"><IconButton icon="download" label="Скачать"/></Tooltip></div></div>
+</div>)}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script></body></html>

@@ -1,0 +1,15 @@
+:root{
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+--sp-7:48px;--sp-8:64px;--sp-9:96px;--sp-10:128px;
+
+--gutter-card:var(--sp-5);
+--gutter-grid:var(--sp-6);
+--page-margin:var(--sp-7);
+--measure:66ch; /* @kind spacing */
+--content-max:1280px;
+--rail-w:264px;
+--header-h:72px;
+
+/* Radii — the house is square. Radius is a rare, small concession. */
+--radius-none:0;--radius-xs:1px;--radius-sm:2px;--radius-pill:999px;
+}

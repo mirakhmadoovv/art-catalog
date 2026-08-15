@@ -8,6 +8,14 @@
 - Инфра: Docker Compose — сервисы `strapi` (порт 1337) и `strapi_db` (порт 5432), volumes `strapi_db_data` и `strapi_uploads`
 - Frontend: пока не создан (план: Next.js + Tailwind + next-intl)
 
+## Дизайн-система
+
+`design-system/` — выгрузка из Claude Design («Живой музей», dark academia). Токены в `tokens/*.css`, React-компоненты в `components/`, прототип трёх экранов каталога в `ui_kits/catalog/`.
+
+**Правится не здесь.** Изменения вносятся в Claude Design и выгружаются заново, иначе разойдётся с источником.
+
+Подробности применения — в скилле `.claude/skills/zhivoy-muzey-design/`, его же можно вызвать при вёрстке. Коротко: цвета и размеры только через переменные, Tailwind не нужен (компоненты — инлайн-стили поверх CSS-переменных), компонентам с наведением в App Router нужна директива `'use client'`, шрифты в Next.js подключать через `next/font/google`, а не `@import` из токенов.
+
 ## Где что лежит
 - Content-types: `backend/src/api/<entity>/content-types/<entity>/schema.json`
 - Сидинг локалей: `backend/src/index.ts` (функция `bootstrap`)

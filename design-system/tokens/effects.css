@@ -1,0 +1,39 @@
+:root{
+/* Shadows — deep, warm, no blue. Objects sit in a dim room. */
+--shadow-plate:0 1px 0 rgba(226,213,190,.06);
+--shadow-frame:0 18px 40px -18px rgba(0,0,0,.86),0 2px 6px rgba(0,0,0,.5);
+--shadow-lifted:0 30px 64px -22px rgba(0,0,0,.9),0 4px 12px rgba(0,0,0,.55);
+--shadow-overlay:0 48px 120px -32px rgba(0,0,0,.94);
+--shadow-inset-mat:inset 0 0 0 1px rgba(226,213,190,.08),inset 0 2px 18px rgba(0,0,0,.55);
+--shadow-gild-glow:0 0 0 1px var(--gild-line),0 0 28px -6px rgba(212,180,87,.28);
+
+/* Borders */
+--border-hairline:1px solid var(--line-hairline); /* @kind other */
+--border-soft:1px solid var(--line-soft); /* @kind other */
+--border-gild:1px solid var(--gild-line); /* @kind other */
+--frame-mat:10px; /* @kind spacing */
+--frame-fillet:3px; /* @kind spacing */
+
+/* Texture — procedural paper/marble grain, no image assets required */
+--texture-paper:repeating-linear-gradient(0deg,rgba(226,213,190,.014) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(90deg,rgba(226,213,190,.012) 0 1px,rgba(0,0,0,0) 1px 4px); /* @kind color */
+--texture-marble:radial-gradient(120% 80% at 18% 10%,rgba(226,213,190,.05) 0%,rgba(226,213,190,0) 46%),radial-gradient(90% 70% at 82% 78%,rgba(140,35,49,.07) 0%,rgba(140,35,49,0) 55%); /* @kind color */
+--texture-vignette:radial-gradient(130% 100% at 50% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%); /* @kind color */
+
+/* Motion — gallery pace: slow, no bounce, never elastic */
+--ease-gallery:cubic-bezier(.22,.61,.36,1); /* @kind other */
+--ease-in-out:cubic-bezier(.4,0,.2,1); /* @kind other */
+--dur-fast:140ms; /* @kind other */
+--dur-base:240ms; /* @kind other */
+--dur-slow:420ms; /* @kind other */
+--dur-reveal:720ms; /* @kind other */
+--transition-base:var(--dur-base) var(--ease-gallery); /* @kind other */
+
+/* Blur — used only for overlays and sticky chrome */
+--blur-chrome:saturate(112%) blur(14px); /* @kind other */
+--blur-overlay:blur(4px); /* @kind other */
+
+--z-base:0; /* @kind other */
+--z-sticky:20; /* @kind other */
+--z-overlay:60; /* @kind other */
+--z-toast:80; /* @kind other */
+}
