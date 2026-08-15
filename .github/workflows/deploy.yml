@@ -11,17 +11,14 @@ on:
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
-env:
-  REGISTRY: ghcr.io
-  IMAGE: ghcr.io/${{ github.repository }}-backend
-
+# Реестр — Docker Hub, а не GitHub Container Registry, и это не вкусовщина:
+# сервер стоит в России, откуда github.com и ghcr.io стабильно недоступны
+# (проверено — пять попыток подряд уходят в таймаут), а registry-1.docker.io
+# отвечает и отдаёт образы без нареканий.
 jobs:
   build:
     name: Собрать образ
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
 
@@ -29,14 +26,13 @@ jobs:
 
       - uses: docker/login-action@v3
         with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.IMAGE }}
+          images: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/art-catalog-backend
           # latest — то, что тянет сервер; sha — чтобы было куда откатиться.
           tags: |
             type=raw,value=latest

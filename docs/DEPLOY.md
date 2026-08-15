@@ -5,7 +5,7 @@
 на 1 ГБ не проходит, поэтому серверу достаётся только запуск готового.
 
 ```
-пуш в main ──► GitHub Actions: docker build ──► ghcr.io
+пуш в main ──► GitHub Actions: docker build ──► Docker Hub
                                                    │
                     VPS: docker compose pull ◄──────┘
                     ├── caddy      :80 :443   HTTPS, единственное, что наружу
@@ -119,19 +119,25 @@ API_DOMAIN=85-234-11-22.sslip.io      # для сервера 85.234.11.22
 Let's Encrypt из-за чужой активности. Если сертификат не выпускается,
 это ровно тот случай, когда свой домен снимает вопрос.
 
-## 4. Доступ к образу
+## 4. Реестр образов — Docker Hub
 
-Пакет в GHCR по умолчанию приватный. Проще всего после первой сборки
-открыть его: GitHub → Packages → `art-catalog-backend` → Package settings →
-Change visibility → Public. Образ содержит только наш код, который и так
-в открытом репозитории.
+**Почему не GitHub Container Registry.** Если сервер стоит в России, GitHub
+оттуда недоступен — проверено на живой машине: пять запросов подряд
+к `github.com` и `ghcr.io` уходят в таймаут, тогда как
+`registry-1.docker.io` отвечает за треть секунды и отдаёт образы. Поэтому
+сборка публикуется в Docker Hub.
 
-Если пакет остаётся приватным, на сервере нужен вход с токеном,
-у которого есть право `read:packages`:
+Нужен аккаунт на [hub.docker.com](https://hub.docker.com) и токен:
+Account Settings → Personal access tokens → Generate, права **Read & Write**.
 
-```bash
-echo ТОКЕН | docker login ghcr.io -u ВАШ_ЛОГИН --password-stdin
-```
+Репозиторий образа создавать заранее не нужно — он появится при первой
+публикации. Оставьте его публичным, тогда серверу не понадобится вход
+в реестр: образ содержит только наш код, который и так в открытом
+репозитории.
+
+Если Docker Hub однажды тоже окажется недоступен, запасной вариант —
+Yandex Container Registry: меняется только адрес образа в `.env`
+и данные для входа в workflow.
 
 ## 5. Секреты для GitHub Actions
 
@@ -152,6 +158,8 @@ Settings → Secrets and variables → Actions:
 | `SSH_KEY` | содержимое `~/.ssh/art_catalog_deploy` — приватный ключ целиком |
 | `SSH_KNOWN_HOSTS` | вывод `ssh-keyscan -H СЕРВЕР` |
 | `API_URL` | `https://api.вашдомен` |
+| `DOCKERHUB_USERNAME` | логин на Docker Hub |
+| `DOCKERHUB_TOKEN` | токен с правами Read & Write |
 
 `SSH_KNOWN_HOSTS` нужен, чтобы workflow не принимал отпечаток сервера
 на веру: иначе подменённый хост получил бы наш ключ.
