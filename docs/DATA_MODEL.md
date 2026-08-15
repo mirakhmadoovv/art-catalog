@@ -3,6 +3,15 @@
 > Бизнес-смысл сущностей — см. docs/PRODUCT.md. Здесь — техническая схема.
 > Источник истины — `backend/src/api/<entity>/content-types/<entity>/schema.json`.
 
+## Что сидится в bootstrap
+
+`backend/src/index.ts` при каждом старте доводит окружение до нужного состояния — идемпотентно, повторный запуск ничего не дублирует:
+
+- **Локали** `ru` и `uz` (`ensureLocales`). `en` создаёт сам Strapi.
+- **Права публичной роли** (`ensurePublicReadPermissions`): `find` и `findOne` на все пять типов, то есть 10 разрешений. Записи (`create`/`update`/`delete`) анониму не выдаются сознательно.
+
+Права users-permissions хранятся в БД (`up_permissions` + `up_permissions_role_lnk`), а не в коде, поэтому при пересоздании тома `strapi_db_data` они пропали бы. Сидинг в bootstrap делает клон репозитория рабочим сразу, без похода в админку.
+
 ## Локали (i18n plugin)
 `uz` / `ru` / `en`
 
@@ -80,6 +89,5 @@
 
 ## Не реализовано / предстоит
 
-- **Права публичного API не выданы.** Роли `public` не назначены `find`/`findOne` ни на один из пяти типов — REST отдаёт 403. Настраивается в админке (Settings → Users & Permissions → Roles → Public) и хранится в БД (`up_permissions`), в коде не сидится. Обязательно к выполнению перед фронтендом.
 - Frontend: Next.js + Tailwind + next-intl, роутинг `/uz /ru /en`
 - Bulk import: Excel → Artwork/Author/Museum/Category/Country, с поиском существующих записей по `name` (см. оговорку про `unique` выше)
