@@ -27,6 +27,9 @@ services:
   strapi:
     build:
       context: ./backend
+      # Образ многостадийный: здесь нужна именно стадия разработки,
+      # продакшен-стадия собирается хостингом отдельно (см. docs/DEPLOY.md).
+      target: development
     restart: unless-stopped
     env_file:
       - ./backend/.env
