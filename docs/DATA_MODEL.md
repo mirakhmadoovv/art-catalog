@@ -71,7 +71,8 @@
   - `strapi` — CMS, порт 1337, читает конфиг подключения из `backend/.env`, запускается командой `npm run develop`
   - `strapi_db` — Postgres, с healthcheck; `strapi` стартует только после `service_healthy`
 - **Volumes:** `strapi_db_data` (данные БД), `strapi_uploads` (загруженные изображения)
-- **Важно:** код в `backend/` не проброшен как live volume в контейнер — после изменения схемы/кода нужен пересбор `docker compose up --build -d`. Как следствие, править content-types через админку нельзя: изменения останутся внутри контейнера и потеряются при пересборке.
+- **Проброс кода:** `./backend` смонтирован в `/opt/app` как bind mount, поверх него анонимный том на `/opt/app/node_modules` — он защищает linux-сборку зависимостей из образа от хостовой macOS-версии. Правки на хосте подхватываются `develop`-режимом без пересборки; `docker compose up --build -d` нужен только при смене зависимостей. Content-types можно править через админку: Content-Type Builder пишет `schema.json` прямо в репозиторий.
+- **Сгенерированные артефакты:** `backend/types/generated/` (типы схемы, коммитятся — дают точные типы без запуска приложения), `backend/dist/` и `backend/.strapi/` (в `.gitignore`).
 
 ### Прочая конфигурация
 - `config/plugins.ts`: политика загрузок — белый список MIME (изображения, видео, аудио, pdf, doc/docx, txt, csv) и чёрный список исполняемых типов; users-permissions с `jwtManagement: 'refresh'` и httpOnly-сессиями.
