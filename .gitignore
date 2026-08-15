@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Claude Code — локальные настройки разрешений, не общие для команды
+.claude/settings.local.json
