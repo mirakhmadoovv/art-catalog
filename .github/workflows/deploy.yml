@@ -1,0 +1,100 @@
+name: Сборка и деплой бэкенда
+
+# Собираем образ здесь, а не на сервере: на тарифе с 1 ГБ памяти сборка
+# админки Strapi просто не влезет. Сервер только забирает готовое.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'deploy/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE: ghcr.io/${{ github.repository }}-backend
+
+jobs:
+  build:
+    name: Собрать образ
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          # latest — то, что тянет сервер; sha — чтобы было куда откатиться.
+          tags: |
+            type=raw,value=latest
+            type=sha,format=long
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          target: production
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Кеш между запусками: без него каждая сборка заново ставит
+          # зависимости и собирает админку — это лишние минуты.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Обновить сервер
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Подключиться по SSH и перезапустить
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # Отпечаток сервера задан заранее, а не принимается на веру:
+          # иначе первый же подменённый хост получил бы наш ключ.
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/id_ed25519 "$SSH_USER@$SSH_HOST" bash -euo pipefail <<'REMOTE'
+            cd /opt/art-catalog
+            docker compose -f docker-compose.prod.yml pull strapi
+            docker compose -f docker-compose.prod.yml up -d
+            # Старые слои копятся и съедают диск — на 20 ГБ это заметно.
+            docker image prune -f
+          REMOTE
+
+      - name: Проверить, что бэкенд отвечает
+        env:
+          API_URL: ${{ secrets.API_URL }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$API_URL/api/artworks?locale=uz" || true)
+            if [ "$code" = "200" ]; then
+              echo "Бэкенд ответил 200 с попытки $attempt"
+              exit 0
+            fi
+            echo "  попытка $attempt: HTTP $code, жду"
+            sleep 6
+          done
+          echo "Бэкенд так и не ответил 200 — смотрите логи: docker compose logs strapi"
+          exit 1

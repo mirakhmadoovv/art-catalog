@@ -1,105 +1,234 @@
-# Деплой: Railway (бэкенд) + Vercel (витрина)
+# Деплой: VPS (бэкенд) + Vercel (витрина)
 
-Бэкенд и база — на Railway, витрина — на Vercel. Картинки лежат на постоянном
-томе Railway рядом со Strapi.
+Рассчитано на недорогой VPS — 1 ГБ памяти, 20 ГБ диска. Ключевое решение:
+**образ собирается в GitHub Actions, а не на сервере.** Сборка админки Strapi
+на 1 ГБ не проходит, поэтому серверу достаётся только запуск готового.
 
-Всё, что можно было подготовить в репозитории, уже готово и проверено локально:
-продакшен-стадия образа собирается, поднимается и отдаёт сотню картин,
-подключаясь к базе через `DATABASE_URL` — то есть ровно так, как это сделает
-Railway. Осталось то, что требует ваших аккаунтов.
+```
+пуш в main ──► GitHub Actions: docker build ──► ghcr.io
+                                                   │
+                    VPS: docker compose pull ◄──────┘
+                    ├── caddy      :80 :443   HTTPS, единственное, что наружу
+                    ├── strapi     :1337      внутренняя сеть
+                    └── strapi_db  :5432      внутренняя сеть
 
-## Что уже сделано в репозитории
+Vercel ──► витрина на Next.js, ходит в API по HTTPS
+```
 
-- `backend/Dockerfile` — многостадийный. Последняя стадия `production` (`npm run build` + `npm start`), её Railway и соберёт по умолчанию. Стадия `development` осталась для `docker compose`
-- `backend/config/middlewares.ts` — CORS закрыт, список источников берётся из `CORS_ORIGINS`
-- `backend/config/database.ts` — уже умеет `DATABASE_URL`
-- `frontend/.env.example` — шаблон для `NEXT_PUBLIC_STRAPI_URL`
+Картинки лежат на именованном томе `strapi_uploads` и переживают обновления
+образа. База — на томе `strapi_db_data`.
 
-## 1. Секреты
+## 1. Подготовка сервера
 
-Шесть значений, каждое своё. Сгенерировать:
+Ubuntu 22.04/24.04, вход под root.
+
+### Swap — не пропускать
+
+На 1 ГБ памяти без подкачки процессы будет убивать OOM-killer, причём
+первым обычно падает Postgres, а не виновник.
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(16).toString('base64'))"
+fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile && swapon /swapfile
+echo '/swapfile none swap sw 0 0' >> /etc/fstab
+free -h
 ```
 
-Нужны: `APP_KEYS` (два значения через запятую), `API_TOKEN_SALT`,
-`ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`, `ENCRYPTION_KEY`.
+### Docker
 
-Локальные значения из `backend/.env` не переиспользуйте — они одноразовые
-и лежали на рабочей машине.
-
-## 2. Railway
-
-1. Новый проект → **Add PostgreSQL**
-2. **Add Service → GitHub Repo**, этот репозиторий
-3. В настройках сервиса: **Root Directory** = `backend`
-   Railway увидит `Dockerfile` и соберёт последнюю стадию — `production`
-4. **Variables:**
-
-   | Переменная | Значение |
-   |---|---|
-   | `NODE_ENV` | `production` |
-   | `DATABASE_CLIENT` | `postgres` |
-   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` — ссылка на сервис базы |
-   | `APP_KEYS` | из шага 1, два значения через запятую |
-   | `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`, `ENCRYPTION_KEY` | из шага 1 |
-   | `CORS_ORIGINS` | пока пропустите, заполните на шаге 4 |
-
-   `PORT` задавать не нужно, Railway подставит свой.
-
-5. **Volume** — это обязательно, иначе картинки исчезнут при первом же передеплое:
-   **Add Volume**, mount path **`/opt/app/public/uploads`**
-6. Сгенерируйте публичный домен (Settings → Networking → Generate Domain)
-
-## 3. Наполнить базу
-
-База поднимется пустой. Один раз выполнить на сервисе Railway:
-
-```
-npm run seed
+```bash
+curl -fsSL https://get.docker.com | sh
+docker compose version
 ```
 
-Займёт 10–20 минут: сотня изображений качается с Wikimedia. В контейнере кеша
-нет, поэтому это честная полная загрузка — со скачиванием ~122 МБ.
-Загруженное ляжет на том и переживёт последующие деплои.
+### Файрвол
 
-Затем открыть `https://<домен>/admin` и **создать администратора**. Первый, кто
-откроет эту страницу, станет админом — не тяните с этим шагом и поставьте
+Наружу нужны только SSH и веб. Порты Postgres и Strapi не публикуются
+самим compose-файлом, но лишний рубеж не помешает.
+
+```bash
+ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw enable
+```
+
+### Отдельный пользователь для деплоя
+
+Чтобы GitHub Actions не ходил под root:
+
+```bash
+adduser --disabled-password --gecos "" deploy
+usermod -aG docker deploy
+mkdir -p /opt/art-catalog && chown deploy:deploy /opt/art-catalog
+```
+
+## 2. Файлы на сервер
+
+С рабочей машины:
+
+```bash
+scp deploy/docker-compose.prod.yml deploy/Caddyfile deploy/.env.example \
+    deploy@СЕРВЕР:/opt/art-catalog/
+```
+
+На сервере:
+
+```bash
+cd /opt/art-catalog
+cp .env.example .env
+nano .env
+```
+
+Заполнить: `API_DOMAIN`, `POSTGRES_PASSWORD` (и то же значение в
+`DATABASE_PASSWORD`), шесть секретов Strapi, `CORS_ORIGINS`.
+Секреты генерировать по одному:
+
+```bash
+openssl rand -base64 16
+```
+
+Локальные значения из `backend/.env` не переиспользовать.
+
+Файлы из `deploy/` меняются редко; когда поменяются — скопировать заново.
+Обычные обновления кода этого не требуют.
+
+## 3. Домен
+
+A-запись `api.вашдомен` → IP сервера. Caddy сам выпустит сертификат
+Let's Encrypt при первом запуске — отдельно ничего настраивать не нужно.
+Проверить, что запись разошлась, до первого старта: если Caddy не сможет
+подтвердить домен, он упрётся в лимиты Let's Encrypt.
+
+## 4. Доступ к образу
+
+Пакет в GHCR по умолчанию приватный. Проще всего после первой сборки
+открыть его: GitHub → Packages → `art-catalog-backend` → Package settings →
+Change visibility → Public. Образ содержит только наш код, который и так
+в открытом репозитории.
+
+Если пакет остаётся приватным, на сервере нужен вход с токеном,
+у которого есть право `read:packages`:
+
+```bash
+echo ТОКЕН | docker login ghcr.io -u ВАШ_ЛОГИН --password-stdin
+```
+
+## 5. Секреты для GitHub Actions
+
+Ключ для деплоя создаётся **без пароля** — им пользуется автоматика:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/art_catalog_deploy -N "" -C "github-actions"
+ssh-copy-id -i ~/.ssh/art_catalog_deploy.pub deploy@СЕРВЕР
+ssh-keyscan -H СЕРВЕР            # понадобится следующим шагом
+```
+
+Settings → Secrets and variables → Actions:
+
+| Секрет | Значение |
+|---|---|
+| `SSH_HOST` | IP сервера |
+| `SSH_USER` | `deploy` |
+| `SSH_KEY` | содержимое `~/.ssh/art_catalog_deploy` — приватный ключ целиком |
+| `SSH_KNOWN_HOSTS` | вывод `ssh-keyscan -H СЕРВЕР` |
+| `API_URL` | `https://api.вашдомен` |
+
+`SSH_KNOWN_HOSTS` нужен, чтобы workflow не принимал отпечаток сервера
+на веру: иначе подменённый хост получил бы наш ключ.
+
+## 6. Первый запуск
+
+Собрать образ — вкладка Actions, workflow «Сборка и деплой бэкенда»,
+Run workflow. Либо просто запушить что-нибудь в `backend/`.
+
+Затем на сервере:
+
+```bash
+cd /opt/art-catalog
+docker compose -f docker-compose.prod.yml up -d
+docker compose -f docker-compose.prod.yml ps
+```
+
+### Наполнить каталог
+
+База поднимется пустой. **Сидер поднимает ещё один экземпляр Strapi**, а два
+одновременно в 1 ГБ не помещаются — поэтому основной сервис на время
+останавливаем:
+
+```bash
+cd /opt/art-catalog
+docker compose -f docker-compose.prod.yml stop strapi
+docker compose -f docker-compose.prod.yml run --rm \
+  -e NODE_OPTIONS=--max-old-space-size=512 strapi npm run seed
+docker compose -f docker-compose.prod.yml up -d strapi
+```
+
+Займёт 10–20 минут: качается 122 МБ картинок с Wikimedia. Запускать лучше
+в `tmux` или `screen`, чтобы обрыв SSH не убил процесс на середине.
+Сидер идемпотентен — если всё же оборвётся, повторный запуск продолжит
+с недостающего.
+
+### Администратор
+
+Открыть `https://api.вашдомен/admin` и **сразу создать администратора**.
+Первый, кто откроет эту страницу, им и станет — не тяните и поставьте
 нормальный пароль.
 
-## 4. Vercel
+## 7. Витрина на Vercel
 
 1. Импортировать репозиторий, **Root Directory** = `frontend`
-2. Переменная `NEXT_PUBLIC_STRAPI_URL` = `https://<домен Railway>` (без завершающего слэша)
+2. Переменная `NEXT_PUBLIC_STRAPI_URL` = `https://api.вашдомен` (без слэша в конце)
 3. Задеплоить
 
-Потом вернуться в Railway и выставить `CORS_ORIGINS` = адрес витрины на Vercel
-(несколько адресов — через запятую, если появится свой домен). Сервис
-перезапустится сам.
-
-## 5. Проверить
+Затем вписать адрес витрины в `CORS_ORIGINS` в `.env` на сервере и
+перезапустить бэкенд:
 
 ```bash
-API=https://<домен railway>/api backend/scripts/verify-catalog.sh
+docker compose -f docker-compose.prod.yml up -d --force-recreate strapi
 ```
 
-Скрипт частично ходит в локальный Postgres через docker compose, поэтому
-SQL-разделы на продакшене не отработают — смотрите на разделы с количествами
-и сортировкой. Плюс глазами: открыть витрину на `/uz`, `/ru`, `/en`, проверить,
-что картинки грузятся, и пройтись по фильтрам.
+Без этого браузер посетителя будет получать отказ на запросах к API,
+хотя curl из терминала будет работать — заголовки CORS проверяет только браузер.
 
-## Чего здесь нет и о чём стоит помнить
+## 8. Дальнейшие обновления
 
-- **Бэкапы базы.** Railway умеет снапшоты Postgres — включите. Том с картинками
-  под снапшот не попадает, но он воспроизводим: `npm run seed` скачает всё заново
-- **`docker compose down -v` на рабочей машине** сносит локальные базу и картинки.
-  Кеш скачанного в `backend/.tmp/seed-images` при этом выживает, поэтому локальное
-  восстановление — это один прогон сидера без единой перекачки
-- **Админка открыта на публичном адресе.** Пароль администратора — единственное,
-  что её защищает
-- **Витрина рендерится на сервере при каждом запросе.** Если появится заметный
-  трафик, стоит добавить кеширование в слое `frontend/src/lib/strapi.ts`
-- Загрузки раздаёт сам Strapi, без CDN. Для нынешнего объёма этого достаточно;
-  если понадобится CDN — переезд на S3-совместимое хранилище делается заменой
-  провайдера в `backend/config/plugins.ts` и перезаливкой файлов
+Пуш в `main` с изменениями в `backend/` — и всё: Actions соберёт образ,
+зайдёт на сервер, обновит контейнер и проверит, что API отвечает 200.
+Если не ответит, workflow покраснеет.
+
+Откатиться на предыдущую сборку: в `.env` заменить тег `latest` на
+`sha-<хеш коммита>` и поднять заново.
+
+## 9. Проверка
+
+```bash
+API=https://api.вашдомен/api backend/scripts/verify-catalog.sh
+```
+
+SQL-разделы скрипта смотрят в локальную базу через docker compose и на
+продакшене не отработают — ориентируйтесь на разделы с количествами и
+сортировкой. Плюс глазами: открыть витрину на `/uz`, `/ru`, `/en`, проверить
+картинки и фильтры.
+
+## 10. Эксплуатация
+
+**Бэкап базы** — единственное, что невосстановимо. Картинки и содержимое
+каталога воспроизводятся сидером, а правки из админки — нет:
+
+```bash
+docker compose -f docker-compose.prod.yml exec -T strapi_db \
+  pg_dump -U strapi strapi | gzip > /opt/backup-$(date +%F).sql.gz
+```
+
+Повесить в cron и складывать куда-нибудь вне сервера.
+
+**Память.** На 1 ГБ полезно иногда смотреть `docker stats` и `free -h`.
+Если Strapi начнёт упираться в потолок кучи, поднимите
+`--max-old-space-size` в compose-файле, но помните про соседей: Postgres
+просит около 250 МБ, Caddy — около 30 МБ.
+
+**Что стоит знать про нагрузку.** Витрина рендерится на сервере при каждом
+запросе, кеширования пока нет. Для показа проекта этого достаточно; при
+заметном трафике первым делом стоит добавить кеш в `frontend/src/lib/strapi.ts`.
+
+**Админка открыта на публичном адресе.** Пароль администратора — единственное,
+что её защищает.

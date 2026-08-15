@@ -1,0 +1,69 @@
+# Продакшен-сборка для VPS. Кладётся на сервер в /opt/art-catalog
+# вместе с Caddyfile и .env — см. docs/DEPLOY.md.
+#
+#   docker compose -f docker-compose.prod.yml up -d
+#
+# Отличия от корневого docker-compose.yml (он только для разработки):
+# готовый образ из реестра вместо локальной сборки, никакого bind mount
+# с кодом, наружу торчит только Caddy, а порты Postgres и Strapi
+# остаются во внутренней сети.
+
+services:
+  strapi_db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - strapi_db_data:/var/lib/postgresql/data
+    # Порт наружу не публикуется сознательно: база доступна только
+    # соседним контейнерам по внутренней сети compose.
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER}']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  strapi:
+    # Образ собирается в GitHub Actions: на 1 ГБ памяти сборка админки
+    # не проходит, поэтому сервер получает уже готовое.
+    image: ${STRAPI_IMAGE}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Ограничиваем кучу V8: на машине с 1 ГБ Node иначе разрастается
+      # и его убивает OOM-killer вместе с соседями.
+      NODE_OPTIONS: --max-old-space-size=384
+    volumes:
+      # Загруженные картинки живут на именованном томе и переживают
+      # обновление образа. Это ровно то, ради чего он здесь.
+      - strapi_uploads:/opt/app/public/uploads
+    depends_on:
+      strapi_db:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Здесь Caddy хранит выпущенные сертификаты. Без тома он будет
+      # запрашивать их заново при каждом перезапуске и упрётся в лимиты
+      # Let's Encrypt.
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - strapi
+
+volumes:
+  strapi_db_data:
+  strapi_uploads:
+  caddy_data:
+  caddy_config:
