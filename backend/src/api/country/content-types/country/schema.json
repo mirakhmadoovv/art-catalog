@@ -35,6 +35,14 @@
         }
       }
     },
+    "wikidata_id": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "authors": {
       "type": "relation",
       "relation": "oneToMany",

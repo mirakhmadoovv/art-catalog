@@ -34,6 +34,11 @@
 | height_cm | decimal | — | высота полотна |
 | width_cm | decimal | — | ширина полотна |
 | image | media (single) | — | `allowedTypes: ["images"]` |
+| wikidata_id | string | — | QID вида `Q45585` — стабильный ключ идемпотентности сидера вместо неуникального `title` |
+| popularity | integer | — | число языковых версий Википедии на момент генерации; `default: 0`, чтобы `sort=popularity:desc` не сортировал по null |
+| source_url | string | — | страница файла на Wikimedia Commons |
+| license | string | — | напр. `Public domain` |
+| credit | text | — | строка атрибуции с Commons; `text`, а не `string` — значения бывают длинными |
 | author | relation manyToOne → Author | — | `inversedBy: artworks` |
 | museum | relation manyToOne → Museum | — | `inversedBy: artworks` |
 | category | relation manyToOne → Category | — | `inversedBy: artworks` |
@@ -45,6 +50,7 @@
 | name | string | ✅ | required, **unique** |
 | slug | uid (targetField `name`) | ✅ | для URL фильтра по автору |
 | bio | text | ✅ | |
+| wikidata_id | string | — | QID автора |
 | country | relation manyToOne → Country | — | `inversedBy: authors` |
 | artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: author` |
 
@@ -53,7 +59,8 @@
 |---|---|---|---|
 | name | string | ✅ | required, **unique** |
 | slug | uid (targetField `name`) | ✅ | для URL фильтра по музею |
-| city | string | — | |
+| city | string | ✅ | локализован: у нас есть `Parij` / `Париж` / `Paris` |
+| wikidata_id | string | — | QID музея; дедупликация справочника идёт по нему, а не по названию |
 | artworks | relation oneToMany → Artwork | — | обратная сторона, `mappedBy: museum` |
 
 ### Category
@@ -77,6 +84,7 @@
 |---|---|---|---|
 | name | string | ✅ | required, **unique** |
 | slug | uid (targetField `name`) | ✅ | для URL фильтра по стране |
+| wikidata_id | string | — | QID страны |
 | authors | relation oneToMany → Author | — | обратная сторона, `mappedBy: country` |
 
 ## Запросы, которые понадобятся витрине
@@ -96,6 +104,12 @@
 # все работы автора
 /api/artworks?locale=uz&filters[author][slug][$eq]=vasiliy-vereshchagin
 
+# самые известные works вперёд (popularity — снимок числа языковых версий Википедии)
+/api/artworks?locale=uz&sort=popularity:desc
+
+# точечный поиск по источнику
+/api/artworks?locale=uz&filters[wikidata_id][$eq]=Q45585
+
 # полный набор связей для карточки
 /api/artworks?locale=uz&populate[author][populate][country]=true&populate[museum]=true&populate[category]=true&populate[technique]=true&populate[image]=true
 ```
@@ -111,6 +125,17 @@
 - проверка идёт **только среди опубликованных** записей, а для черновиков пропускается целиком.
 
 Практический вывод: `unique` — страховка от опечаток при ручном вводе, а не гарантия целостности. Импорт из Excel обязан сам искать существующую запись по `name` (с учётом локали) перед созданием новой.
+
+Отдельно про `slug`: поля типа **`uid` проверяются на уникальность всегда**, независимо от того, стоит ли у них `unique: true` (`entity-validator/validators.js`: условие выхода — `attr.type !== 'uid' && !attr.unique`). Там же действует регулярка `/^[A-Za-z0-9-_.~]*$/`. Проверка так же ограничена локалью и опубликованными записями, а срабатывает на публикации — то есть черновик успевает записаться, и запись остаётся в полусостоянии. Поэтому слаги валидируются до записи, а не по факту ошибки.
+
+## Локали и связи
+
+Два поведения document-service, без которых многоязычный сидинг не собрать (прочитано в `@strapi/core`, версия 5.52):
+
+- **`update()` с несуществующей локалью её создаёт.** Если документ есть, а перевода нет, `update({ documentId, locale: 'ru' })` заводит запись в этой локали и сам копирует нелокализуемые поля (`copyNonLocalizedFields`). Значит перевод добавляется одним вызовом, и связи, картинку, размеры повторно слать **не нужно и вредно** — они уедут в `syncNonLocalizedAttributes` и перезапишут остальные локали.
+- **Связи резолвятся в локали источника** и бросают `ValidationError: Document with id "…", locale "ru" not found`, если целевой локали нет. Отсюда жёсткий порядок наполнения: справочники должны существовать во **всех** локалях до того, как записывается первая картина.
+
+Промах по связи, наоборот, тихий: несуществующий id просто выпадает из payload и связь остаётся пустой. `strictRelations: true` в `config/api.ts` тут не помогает — он проверяет только `required`, а обязательных связей у нас нет.
 
 ## Инфраструктура
 
