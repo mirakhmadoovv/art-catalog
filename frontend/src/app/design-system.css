@@ -1,0 +1,18 @@
+/* Токены дизайн-системы.
+   Намеренно НЕ импортируем styles.css целиком: он тянет tokens/fonts.css,
+   а тот грузит шрифты через @import с Google Fonts CDN. В Next.js шрифты
+   подключаются через next/font/google — самохостинг, без лишнего запроса
+   и без скачка вёрстки. Остальные токены берём как есть. */
+@import "../../design-system/tokens/colors.css";
+@import "../../design-system/tokens/typography.css";
+@import "../../design-system/tokens/spacing.css";
+@import "../../design-system/tokens/effects.css";
+@import "../../design-system/tokens/base.css";
+
+/* Переводим семейства на переменные, которые отдаёт next/font.
+   Значения по умолчанию из дизайн-системы сохраняем как запасные. */
+:root {
+  --font-display: var(--font-cormorant), "Times New Roman", Georgia, serif;
+  --font-body: var(--font-plex-sans), "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}

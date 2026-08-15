@@ -1,0 +1,47 @@
+{
+  "site": {
+    "title": "The Living Museum",
+    "tagline": "A catalogue of works of art"
+  },
+  "nav": {
+    "catalog": "Catalogue",
+    "authors": "Artists",
+    "about": "About"
+  },
+  "catalog": {
+    "searchPlaceholder": "Title, artist, museum",
+    "results": "{count} works",
+    "filters": "Filters",
+    "reset": "Reset",
+    "empty": "Nothing found",
+    "emptyBody": "Change the filters or clear the search."
+  },
+  "facets": {
+    "category": "Genre",
+    "country": "Country",
+    "museum": "Museum",
+    "technique": "Technique"
+  },
+  "work": {
+    "year": "Year",
+    "size": "Size",
+    "city": "City",
+    "museum": "Museum",
+    "category": "Genre",
+    "technique": "Technique",
+    "description": "Description",
+    "otherWorks": "Other works by this artist",
+    "notFound": "Work not found",
+    "cm": "cm"
+  },
+  "author": {
+    "works": "Works",
+    "allWorks": "All works by this artist",
+    "noBio": "Biography not filled in yet",
+    "notFound": "Artist not found"
+  },
+  "localeNotice": {
+    "title": "This language is not filled in yet",
+    "body": "The catalogue is currently being filled in Uzbek only. Translations will follow."
+  }
+}

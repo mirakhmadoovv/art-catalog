@@ -1,0 +1,47 @@
+{
+  "site": {
+    "title": "Jonli muzey",
+    "tagline": "San'at asarlari katalogi"
+  },
+  "nav": {
+    "catalog": "Katalog",
+    "authors": "Mualliflar",
+    "about": "Loyiha haqida"
+  },
+  "catalog": {
+    "searchPlaceholder": "Nom, muallif, muzey",
+    "results": "{count} ta asar",
+    "filters": "Filtrlar",
+    "reset": "Tozalash",
+    "empty": "Hech narsa topilmadi",
+    "emptyBody": "Filtrlarni o'zgartiring yoki qidiruvni tozalang."
+  },
+  "facets": {
+    "category": "Janr",
+    "country": "Mamlakat",
+    "museum": "Muzey",
+    "technique": "Texnika"
+  },
+  "work": {
+    "year": "Yil",
+    "size": "O'lchami",
+    "city": "Shahar",
+    "museum": "Muzey",
+    "category": "Janr",
+    "technique": "Texnika",
+    "description": "Tavsif",
+    "otherWorks": "Muallifning boshqa asarlari",
+    "notFound": "Asar topilmadi",
+    "cm": "sm"
+  },
+  "author": {
+    "works": "Asarlar",
+    "allWorks": "Muallifning barcha asarlari",
+    "noBio": "Biografiya hali to'ldirilmagan",
+    "notFound": "Muallif topilmadi"
+  },
+  "localeNotice": {
+    "title": "Bu til hali to'ldirilmagan",
+    "body": "Katalog hozircha faqat o'zbek tilida to'ldirilmoqda. Tarjimalar keyinroq qo'shiladi."
+  }
+}

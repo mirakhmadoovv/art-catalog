@@ -6,9 +6,9 @@
 
 ## Стек
 
-- **Strapi 5.52** (TypeScript) + **PostgreSQL 16**
-- **Docker Compose** — вся среда поднимается одной командой
-- Frontend: Next.js + Tailwind + next-intl — предстоит
+- **Backend:** Strapi 5.52 (TypeScript) + PostgreSQL 16, поднимается через Docker Compose
+- **Frontend:** Next.js 16 + React 19 + next-intl, три языка в роутинге
+- **Дизайн:** собственная система «Живой музей» (dark academia) в `frontend/design-system/` — токены и React-компоненты. Tailwind не используется
 
 ## Быстрый старт
 
@@ -29,8 +29,14 @@ docker compose up --build -d
 
 # 3. Залить стартовый контент (6 картин на uz со связями и изображениями)
 docker compose exec strapi npm run seed
+
+# 4. Витрина
+cp frontend/.env.example frontend/.env.local
+npm --prefix frontend install
+npm --prefix frontend run dev
 ```
 
+Витрина — http://localhost:3000
 Админка — http://localhost:1337/admin (при первом входе создаётся аккаунт администратора).
 API — http://localhost:1337/api
 

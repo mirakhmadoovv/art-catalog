@@ -6,7 +6,19 @@
 - Backend: Strapi 5.52.0 (TypeScript) + PostgreSQL 16, в `backend/`
 - Runtime: Node 22 (образ `node:22-slim`)
 - Инфра: Docker Compose — сервисы `strapi` (порт 1337) и `strapi_db` (порт 5432), volumes `strapi_db_data` и `strapi_uploads`
-- Frontend: пока не создан (план: Next.js + Tailwind + next-intl)
+- Frontend: Next.js 16 + React 19 + next-intl, в `frontend/`. **Без Tailwind** — стили идут от дизайн-системы
+
+## Витрина (`frontend/`)
+
+Запуск: `npm --prefix frontend run dev` → http://localhost:3000 (Strapi должен быть поднят). Адрес API берётся из `frontend/.env.local`.
+
+Next.js 16, App Router, серверные компоненты. Что важно помнить:
+
+- **`middleware.ts` в Next 16 переименован в `proxy.ts`** — старое имя молча не работает. Вообще эта версия заметно расходится с привычной; перед правками стоит свериться с `frontend/node_modules/next/dist/docs/`, о чём предупреждает `frontend/AGENTS.md`.
+- Фильтры живут в URL (`/uz?category=realizm`), а не в состоянии клиента: страница рендерится на сервере и работает без JS.
+- Определение локали по браузеру выключено (`localeDetection: false`) — контент есть только на `uz`, иначе посетитель попадал бы сразу на заглушку. Включить, когда появятся переводы.
+- Слой данных — `src/lib/strapi.ts`, там же принудительный `populate` и `locale`.
+- **`WallPlate` подписывает пропсы `medium` и `dimensions` зашитыми по-русски словами** «Техника» и «Размер». На узбекской странице это давало смесь языков, поэтому те же данные передаются через `rows` со своими подписями. Если в дизайн-системе появятся другие компоненты с зашитым текстом — обходить так же.
 
 ## Дизайн-система
 
