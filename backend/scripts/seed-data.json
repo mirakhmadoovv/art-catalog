@@ -1,167 +1,380 @@
 {
-  "_note": "Стартовый контент каталога на узбекском. Изображения — только общественное достояние с Wikimedia Commons; ссылка и обоснование PD указаны у каждой картины. Размеры (height_cm x width_cm) сверены с Wikipedia. Тексты на uz нуждаются в вычитке носителем.",
+  "_meta": {
+    "source": "Wikidata (P31 = Q3305213) + Wikimedia Commons",
+    "primary_locale": "uz",
+    "locales": ["uz", "ru", "en"],
+    "note": "Связи ключуются по QID, а не по отображаемому имени: с тремя локалями имя как внешний ключ ломается по определению. Описания и биографии заполняются только на uz — так решено сознательно, названия и справочники есть на всех трёх языках. Изображения — только общественное достояние; ссылка на Commons и обоснование PD указаны у каждой картины. Узбекские тексты нуждаются в вычитке носителем."
+  },
 
   "countries": [
-    { "name": "Rossiya", "slug": "rossiya" },
-    { "name": "Niderlandiya", "slug": "niderlandiya" },
-    { "name": "Yaponiya", "slug": "yaponiya" },
-    { "name": "Fransiya", "slug": "fransiya" }
+    {
+      "wikidata_id": "Q159",
+      "slug": "rossiya",
+      "translations": {
+        "uz": { "name": "Rossiya" },
+        "ru": { "name": "Россия" },
+        "en": { "name": "Russia" }
+      }
+    },
+    {
+      "wikidata_id": "Q55",
+      "slug": "niderlandiya",
+      "translations": {
+        "uz": { "name": "Niderlandiya" },
+        "ru": { "name": "Нидерланды" },
+        "en": { "name": "Netherlands" }
+      }
+    },
+    {
+      "wikidata_id": "Q17",
+      "slug": "yaponiya",
+      "translations": {
+        "uz": { "name": "Yaponiya" },
+        "ru": { "name": "Япония" },
+        "en": { "name": "Japan" }
+      }
+    },
+    {
+      "wikidata_id": "Q142",
+      "slug": "fransiya",
+      "translations": {
+        "uz": { "name": "Fransiya" },
+        "ru": { "name": "Франция" },
+        "en": { "name": "France" }
+      }
+    }
   ],
 
   "museums": [
-    { "name": "Davlat Tretyakov galereyasi", "slug": "davlat-tretyakov-galereyasi", "city": "Moskva" },
-    { "name": "Zamonaviy san'at muzeyi (MoMA)", "slug": "zamonaviy-sanat-muzeyi-moma", "city": "Nyu-York" },
-    { "name": "Metropoliten san'at muzeyi", "slug": "metropoliten-sanat-muzeyi", "city": "Nyu-York" },
-    { "name": "Marmottan Mone muzeyi", "slug": "marmottan-mone-muzeyi", "city": "Parij" }
+    {
+      "wikidata_id": "Q183334",
+      "slug": "davlat-tretyakov-galereyasi",
+      "translations": {
+        "uz": { "name": "Davlat Tretyakov galereyasi", "city": "Moskva" },
+        "ru": { "name": "Государственная Третьяковская галерея", "city": "Москва" },
+        "en": { "name": "Tretyakov Gallery", "city": "Moscow" }
+      }
+    },
+    {
+      "wikidata_id": "Q188740",
+      "slug": "zamonaviy-sanat-muzeyi-moma",
+      "translations": {
+        "uz": { "name": "Zamonaviy san'at muzeyi (MoMA)", "city": "Nyu-York" },
+        "ru": { "name": "Музей современного искусства (MoMA)", "city": "Нью-Йорк" },
+        "en": { "name": "Museum of Modern Art (MoMA)", "city": "New York" }
+      }
+    },
+    {
+      "wikidata_id": "Q160236",
+      "slug": "metropoliten-sanat-muzeyi",
+      "translations": {
+        "uz": { "name": "Metropoliten san'at muzeyi", "city": "Nyu-York" },
+        "ru": { "name": "Метрополитен-музей", "city": "Нью-Йорк" },
+        "en": { "name": "Metropolitan Museum of Art", "city": "New York" }
+      }
+    },
+    {
+      "wikidata_id": "Q1327886",
+      "slug": "marmottan-mone-muzeyi",
+      "translations": {
+        "uz": { "name": "Marmottan Mone muzeyi", "city": "Parij" },
+        "ru": { "name": "Музей Мармоттан-Моне", "city": "Париж" },
+        "en": { "name": "Musée Marmottan Monet", "city": "Paris" }
+      }
+    }
   ],
 
   "categories": [
-    { "name": "Realizm", "slug": "realizm" },
-    { "name": "Orientalizm", "slug": "orientalizm" },
-    { "name": "Postimpressionizm", "slug": "postimpressionizm" },
-    { "name": "Ukiyo-e", "slug": "ukiyo-e" },
-    { "name": "Impressionizm", "slug": "impressionizm" }
+    {
+      "key": "realism",
+      "slug": "realizm",
+      "translations": {
+        "uz": { "name": "Realizm" },
+        "ru": { "name": "Реализм" },
+        "en": { "name": "Realism" }
+      }
+    },
+    {
+      "key": "orientalism",
+      "slug": "orientalizm",
+      "translations": {
+        "uz": { "name": "Orientalizm" },
+        "ru": { "name": "Ориентализм" },
+        "en": { "name": "Orientalism" }
+      }
+    },
+    {
+      "key": "post-impressionism",
+      "slug": "postimpressionizm",
+      "translations": {
+        "uz": { "name": "Postimpressionizm" },
+        "ru": { "name": "Постимпрессионизм" },
+        "en": { "name": "Post-Impressionism" }
+      }
+    },
+    {
+      "key": "ukiyo-e",
+      "slug": "ukiyo-e",
+      "translations": {
+        "uz": { "name": "Ukiyo-e" },
+        "ru": { "name": "Укиё-э" },
+        "en": { "name": "Ukiyo-e" }
+      }
+    },
+    {
+      "key": "impressionism",
+      "slug": "impressionizm",
+      "translations": {
+        "uz": { "name": "Impressionizm" },
+        "ru": { "name": "Импрессионизм" },
+        "en": { "name": "Impressionism" }
+      }
+    }
   ],
 
   "techniques": [
-    { "name": "Moybo'yoq, xolst", "slug": "moyboyoq-xolst" },
-    { "name": "Yog'och bosma", "slug": "yogoch-bosma" }
+    {
+      "key": "oil-on-canvas",
+      "slug": "moyboyoq-xolst",
+      "translations": {
+        "uz": { "name": "Moybo'yoq, xolst" },
+        "ru": { "name": "Холст, масло" },
+        "en": { "name": "Oil on canvas" }
+      }
+    },
+    {
+      "key": "woodblock-print",
+      "slug": "yogoch-bosma",
+      "translations": {
+        "uz": { "name": "Yog'och bosma" },
+        "ru": { "name": "Ксилография" },
+        "en": { "name": "Woodblock print" }
+      }
+    }
   ],
 
   "authors": [
     {
-      "name": "Vasiliy Vereshchagin",
+      "wikidata_id": "Q127017",
       "slug": "vasiliy-vereshchagin",
-      "country": "Rossiya",
-      "bio": "Rus rassomi va sayyohi. Urushni qahramonlik sifatida emas, uning haqiqiy shafqatsizligi bilan tasvirlagan. 1867–1870-yillardagi Markaziy Osiyo safarlari asosida Turkiston turkumini yaratgan. 1904-yilda Port-Arturda «Petropavlovsk» kemasi bilan birga halok bo'lgan."
+      "country": "Q159",
+      "translations": {
+        "uz": {
+          "name": "Vasiliy Vereshchagin",
+          "bio": "Rus rassomi va sayyohi. Urushni qahramonlik sifatida emas, uning haqiqiy shafqatsizligi bilan tasvirlagan. 1867–1870-yillardagi Markaziy Osiyo safarlari asosida Turkiston turkumini yaratgan. 1904-yilda Port-Arturda «Petropavlovsk» kemasi bilan birga halok bo'lgan."
+        },
+        "ru": { "name": "Василий Васильевич Верещагин" },
+        "en": { "name": "Vasily Vereshchagin" }
+      }
     },
     {
-      "name": "Vinsent van Gog",
+      "wikidata_id": "Q5582",
       "slug": "vinsent-van-gog",
-      "country": "Niderlandiya",
-      "bio": "Niderlandiyalik postimpressionist rassom. O'n yildan sal ko'proq vaqt ichida 2100 ga yaqin asar yaratgan, ularning aksariyati hayotining so'nggi ikki yiliga to'g'ri keladi. Tirikligida deyarli e'tirof etilmagan."
+      "country": "Q55",
+      "translations": {
+        "uz": {
+          "name": "Vinsent van Gog",
+          "bio": "Niderlandiyalik postimpressionist rassom. O'n yildan sal ko'proq vaqt ichida 2100 ga yaqin asar yaratgan, ularning aksariyati hayotining so'nggi ikki yiliga to'g'ri keladi. Tirikligida deyarli e'tirof etilmagan."
+        },
+        "ru": { "name": "Винсент Ван Гог" },
+        "en": { "name": "Vincent van Gogh" }
+      }
     },
     {
-      "name": "Katsusika Hokusay",
+      "wikidata_id": "Q5586",
       "slug": "katsusika-hokusay",
-      "country": "Yaponiya",
-      "bio": "Edo davrining yaponiyalik ukiyo-e rassomi va yog'och o'ymakor bosma ustasi. «Fudzining o'ttiz olti manzarasi» turkumi bilan mashhur — uni yetmish yoshdan oshganida yaratgan."
+      "country": "Q17",
+      "translations": {
+        "uz": {
+          "name": "Katsusika Hokusay",
+          "bio": "Edo davrining yaponiyalik ukiyo-e rassomi va yog'och o'ymakor bosma ustasi. «Fudzining o'ttiz olti manzarasi» turkumi bilan mashhur — uni yetmish yoshdan oshganida yaratgan."
+        },
+        "ru": { "name": "Кацусика Хокусай" },
+        "en": { "name": "Katsushika Hokusai" }
+      }
     },
     {
-      "name": "Klod Mone",
+      "wikidata_id": "Q296",
       "slug": "klod-mone",
-      "country": "Fransiya",
-      "bio": "Fransuz rassomi, impressionizm asoschilaridan biri. Bir xil manzarani turli yorug'lik va turli fasllarda qayta-qayta chizish uslubi bilan tanilgan."
+      "country": "Q142",
+      "translations": {
+        "uz": {
+          "name": "Klod Mone",
+          "bio": "Fransuz rassomi, impressionizm asoschilaridan biri. Bir xil manzarani turli yorug'lik va turli fasllarda qayta-qayta chizish uslubi bilan tanilgan."
+        },
+        "ru": { "name": "Клод Моне" },
+        "en": { "name": "Claude Monet" }
+      }
     }
   ],
 
   "artworks": [
     {
-      "title": "Urush apofeozi",
+      "wikidata_id": "Q4068125",
       "slug": "urush-apofeozi",
+      "popularity": 17,
       "painted_year": 1871,
       "height_cm": 127,
       "width_cm": 197,
-      "author": "Vasiliy Vereshchagin",
-      "museum": "Davlat Tretyakov galereyasi",
-      "category": "Realizm",
-      "technique": "Moybo'yoq, xolst",
-      "description": "Vereshchaginning eng mashhur asari: cho'l o'rtasida qoldirilgan bosh suyaklari uyumi va uning tepasida aylanayotgan qarg'alar. Rassom ramkaga «Barcha buyuk fotihlarga — o'tmishdagilarga, bugungilarga va kelajakdagilarga» degan bag'ishlovni yozib qoldirgan. Turkiston turkumining bir qismi.",
+      "author": "Q127017",
+      "museum": "Q183334",
+      "category": "realism",
+      "technique": "oil-on-canvas",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vasily_Vereshchagin_-_%D0%90%D0%BF%D0%BE%D1%84%D0%B5%D0%BE%D0%B7_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "credit": "Василий Верещагин · Wikimedia Commons · автор умер в 1904, PD-old-100",
+      "translations": {
+        "uz": {
+          "title": "Urush apofeozi",
+          "description": "Vereshchaginning eng mashhur asari: cho'l o'rtasida qoldirilgan bosh suyaklari uyumi va uning tepasida aylanayotgan qarg'alar. Rassom ramkaga «Barcha buyuk fotihlarga — o'tmishdagilarga, bugungilarga va kelajakdagilarga» degan bag'ishlovni yozib qoldirgan. Turkiston turkumining bir qismi."
+        },
+        "ru": { "title": "Апофеоз войны" },
+        "en": { "title": "The Apotheosis of War" }
+      },
       "image": {
         "file_name": "vereshchagin-apotheosis-of-war-1871.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Vasily_Vereshchagin_-_%D0%90%D0%BF%D0%BE%D1%84%D0%B5%D0%BE%D0%B7_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_Google_Art_Project.jpg/1280px-Vasily_Vereshchagin_-_%D0%90%D0%BF%D0%BE%D1%84%D0%B5%D0%BE%D0%B7_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_Google_Art_Project.jpg",
-        "commons_page": "https://commons.wikimedia.org/wiki/File:Vasily_Vereshchagin_-_%D0%90%D0%BF%D0%BE%D1%84%D0%B5%D0%BE%D0%B7_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_Google_Art_Project.jpg",
-        "pd_reason": "Автор умер в 1904 — PD-old-100"
+        "mime": "image/jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Vasily_Vereshchagin_-_%D0%90%D0%BF%D0%BE%D1%84%D0%B5%D0%BE%D0%B7_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_Google_Art_Project.jpg/1280px-Vasily_Vereshchagin_-_%D0%90%D0%BF%D0%BE%D1%84%D0%B5%D0%BE%D0%B7_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_Google_Art_Project.jpg"
       }
     },
     {
-      "title": "Temur darvozalari (Tamerlan)",
+      "wikidata_id": "Q24084656",
       "slug": "temur-darvozalari",
+      "popularity": 1,
       "painted_year": 1872,
       "height_cm": 213,
       "width_cm": 168,
-      "author": "Vasiliy Vereshchagin",
-      "museum": "Davlat Tretyakov galereyasi",
-      "category": "Orientalizm",
-      "technique": "Moybo'yoq, xolst",
-      "description": "Ikki soqchi qo'riqlayotgan naqshinkor yog'och darvoza. Vereshchagin uni Markaziy Osiyo safarlari chog'ida ko'rgan me'moriy naqshlar asosida chizgan. Asar Sharq bezak san'atini yevropacha realistik uslubda ko'rsatadi.",
+      "author": "Q127017",
+      "museum": "Q183334",
+      "category": "orientalism",
+      "technique": "oil-on-canvas",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%B5%D1%80%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B0_(%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0).jpg",
+      "license": "Public domain",
+      "credit": "Василий Верещагин · Wikimedia Commons · автор умер в 1904, PD-old-100",
+      "translations": {
+        "uz": {
+          "title": "Temur darvozalari (Tamerlan)",
+          "description": "Ikki soqchi qo'riqlayotgan naqshinkor yog'och darvoza. Vereshchagin uni Markaziy Osiyo safarlari chog'ida ko'rgan me'moriy naqshlar asosida chizgan. Asar Sharq bezak san'atini yevropacha realistik uslubda ko'rsatadi."
+        },
+        "ru": { "title": "Двери Тимура (Тамерлана)" },
+        "en": { "title": "Tamerlan's Doors" }
+      },
       "image": {
         "file_name": "vereshchagin-doors-of-timur-1872.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/%D0%94%D0%B2%D0%B5%D1%80%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B0_%28%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0%29.jpg/1280px-%D0%94%D0%B2%D0%B5%D1%80%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B0_%28%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0%29.jpg",
-        "commons_page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%B5%D1%80%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B0_(%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0).jpg",
-        "pd_reason": "Автор умер в 1904 — PD-old-100"
+        "mime": "image/jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/%D0%94%D0%B2%D0%B5%D1%80%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B0_%28%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0%29.jpg/1280px-%D0%94%D0%B2%D0%B5%D1%80%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B0_%28%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0%29.jpg"
       }
     },
     {
-      "title": "Qal'a devori oldida. «Kirsinlar»",
+      "wikidata_id": "Q123258263",
       "slug": "qala-devori-oldida-kirsinlar",
+      "popularity": 1,
       "painted_year": 1871,
       "height_cm": 96,
       "width_cm": 162.2,
-      "author": "Vasiliy Vereshchagin",
-      "museum": "Davlat Tretyakov galereyasi",
-      "category": "Realizm",
-      "technique": "Moybo'yoq, xolst",
-      "description": "Qal'a devori ortida dushmanni kutayotgan askarlar. Asar 1868-yilgi Samarqand voqealariga bag'ishlangan va Turkiston turkumiga kiradi. Tretyakov uni 1874-yilda rassomning o'zidan sotib olgan.",
+      "author": "Q127017",
+      "museum": "Q183334",
+      "category": "realism",
+      "technique": "oil-on-canvas",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%A3_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D1%82%D0%B5%D0%BD%D1%8B.jpg",
+      "license": "Public domain",
+      "credit": "Василий Верещагин · Wikimedia Commons · автор умер в 1904, PD-old-100",
+      "translations": {
+        "uz": {
+          "title": "Qal'a devori oldida. «Kirsinlar»",
+          "description": "Qal'a devori ortida dushmanni kutayotgan askarlar. Asar 1868-yilgi Samarqand voqealariga bag'ishlangan va Turkiston turkumiga kiradi. Tretyakov uni 1874-yilda rassomning o'zidan sotib olgan."
+        },
+        "ru": { "title": "У крепостной стены. «Пусть войдут»" },
+        "en": { "title": "By the Fortress Wall. \"Let Them Enter\"" }
+      },
       "image": {
         "file_name": "vereshchagin-at-the-fortress-wall-1871.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%D0%A3_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D1%82%D0%B5%D0%BD%D1%8B.jpg/1280px-%D0%A3_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D1%82%D0%B5%D0%BD%D1%8B.jpg",
-        "commons_page": "https://commons.wikimedia.org/wiki/File:%D0%A3_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D1%82%D0%B5%D0%BD%D1%8B.jpg",
-        "pd_reason": "Автор умер в 1904 — PD-old-100"
+        "mime": "image/jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/%D0%A3_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D1%82%D0%B5%D0%BD%D1%8B.jpg/1280px-%D0%A3_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D1%82%D0%B5%D0%BD%D1%8B.jpg"
       }
     },
     {
-      "title": "Yulduzli tun",
+      "wikidata_id": "Q45585",
       "slug": "yulduzli-tun",
+      "popularity": 76,
       "painted_year": 1889,
       "height_cm": 73.7,
       "width_cm": 92.1,
-      "author": "Vinsent van Gog",
-      "museum": "Zamonaviy san'at muzeyi (MoMA)",
-      "category": "Postimpressionizm",
-      "technique": "Moybo'yoq, xolst",
-      "description": "Van Gog bu manzarani Sen-Remi-de-Provansdagi shifoxona xonasi derazasidan ko'rgan tonggi osmon asosida chizgan. Aylanma yulduzlar va alangaga o'xshash sarv daraxti rassomning eng taniqli obrazlariga aylangan.",
+      "author": "Q5582",
+      "museum": "Q188740",
+      "category": "post-impressionism",
+      "technique": "oil-on-canvas",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "credit": "Винсент Ван Гог · Wikimedia Commons · автор умер в 1890, PD-old-100",
+      "translations": {
+        "uz": {
+          "title": "Yulduzli tun",
+          "description": "Van Gog bu manzarani Sen-Remi-de-Provansdagi shifoxona xonasi derazasidan ko'rgan tonggi osmon asosida chizgan. Aylanma yulduzlar va alangaga o'xshash sarv daraxti rassomning eng taniqli obrazlariga aylangan."
+        },
+        "ru": { "title": "Звёздная ночь" },
+        "en": { "title": "The Starry Night" }
+      },
       "image": {
         "file_name": "van-gogh-starry-night-1889.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-        "commons_page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-        "pd_reason": "Автор умер в 1890 — PD-old-100"
+        "mime": "image/jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
       }
     },
     {
-      "title": "Kanagava sohilidagi ulkan to'lqin",
+      "wikidata_id": "Q252485",
       "slug": "kanagava-sohilidagi-ulkan-tolqin",
+      "popularity": 63,
       "painted_year": 1831,
       "height_cm": 25.1,
       "width_cm": 37.8,
-      "author": "Katsusika Hokusay",
-      "museum": "Metropoliten san'at muzeyi",
-      "category": "Ukiyo-e",
-      "technique": "Yog'och bosma",
-      "description": "«Fudzining o'ttiz olti manzarasi» turkumidagi eng mashhur bosma asar. Ulkan to'lqin ostida uchta qayiq, uzoqda esa Fudzi tog'i ko'rinadi. Diqqat: bu moybo'yoq surat emas, yog'och o'ymakorlik usulidagi bosma nashr.",
+      "author": "Q5586",
+      "museum": "Q160236",
+      "category": "ukiyo-e",
+      "technique": "woodblock-print",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_also_known_as_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141067.jpg",
+      "license": "Public domain",
+      "credit": "Кацусика Хокусай · Wikimedia Commons · автор умер в 1849, PD-old-100. Экземпляр Метрополитен-музея, инв. JP2972",
+      "translations": {
+        "uz": {
+          "title": "Kanagava sohilidagi ulkan to'lqin",
+          "description": "«Fudzining o'ttiz olti manzarasi» turkumidagi eng mashhur bosma asar. Ulkan to'lqin ostida uchta qayiq, uzoqda esa Fudzi tog'i ko'rinadi. Diqqat: bu moybo'yoq surat emas, yog'och o'ymakorlik usulidagi bosma nashr."
+        },
+        "ru": { "title": "Большая волна в Канагаве" },
+        "en": { "title": "The Great Wave off Kanagawa" }
+      },
       "image": {
         "file_name": "hokusai-great-wave-1831.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_%28Kanagawa_oki_nami_ura%29%2C_also_known_as_The_Great_Wave%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanj%C5%ABrokkei%29_MET_DP141067.jpg/1280px-thumbnail.jpg",
-        "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_also_known_as_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141067.jpg",
-        "pd_reason": "Автор умер в 1849 — PD-old-100. Экземпляр Метрополитен-музея, инв. JP2972"
+        "mime": "image/jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_%28Kanagawa_oki_nami_ura%29%2C_also_known_as_The_Great_Wave%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanj%C5%ABrokkei%29_MET_DP141067.jpg/1280px-thumbnail.jpg"
       }
     },
     {
-      "title": "Taassurot. Quyosh chiqishi",
+      "wikidata_id": "Q328523",
       "slug": "taassurot-quyosh-chiqishi",
+      "popularity": 52,
       "painted_year": 1872,
       "height_cm": 48,
       "width_cm": 63,
-      "author": "Klod Mone",
-      "museum": "Marmottan Mone muzeyi",
-      "category": "Impressionizm",
-      "technique": "Moybo'yoq, xolst",
-      "description": "Le-Havr portida tong. Aynan shu asar nomidan «impressionizm» atamasi kelib chiqqan: 1874-yilgi ko'rgazmadan so'ng tanqidchi uni masxara ma'nosida ishlatgan, keyinchalik nom butun oqimga mustahkam o'rnashib qolgan.",
+      "author": "Q296",
+      "museum": "Q1327886",
+      "category": "impressionism",
+      "technique": "oil-on-canvas",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+      "license": "Public domain",
+      "credit": "Клод Моне · Wikimedia Commons · автор умер в 1926, PD-old-100",
+      "translations": {
+        "uz": {
+          "title": "Taassurot. Quyosh chiqishi",
+          "description": "Le-Havr portida tong. Aynan shu asar nomidan «impressionizm» atamasi kelib chiqqan: 1874-yilgi ko'rgazmadan so'ng tanqidchi uni masxara ma'nosida ishlatgan, keyinchalik nom butun oqimga mustahkam o'rnashib qolgan."
+        },
+        "ru": { "title": "Впечатление. Восходящее солнце" },
+        "en": { "title": "Impression, Sunrise" }
+      },
       "image": {
         "file_name": "monet-impression-sunrise-1872.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg",
-        "commons_page": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
-        "pd_reason": "Автор умер в 1926 — PD-old-100"
+        "mime": "image/jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg"
       }
     }
   ]

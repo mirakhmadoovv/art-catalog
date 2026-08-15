@@ -36,7 +36,7 @@
 | image | media (single) | — | `allowedTypes: ["images"]` |
 | wikidata_id | string | — | QID вида `Q45585` — стабильный ключ идемпотентности сидера вместо неуникального `title` |
 | popularity | integer | — | число языковых версий Википедии на момент генерации; `default: 0`, чтобы `sort=popularity:desc` не сортировал по null |
-| source_url | string | — | страница файла на Wikimedia Commons |
+| source_url | text | — | страница файла на Wikimedia Commons. `text`, а не `string`: ссылки с процентным кодированием (напр. японские названия файлов) вылезают за varchar(255) |
 | license | string | — | напр. `Public domain` |
 | credit | text | — | строка атрибуции с Commons; `text`, а не `string` — значения бывают длинными |
 | author | relation manyToOne → Author | — | `inversedBy: artworks` |

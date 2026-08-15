@@ -63,7 +63,7 @@
       }
     },
     "source_url": {
-      "type": "string",
+      "type": "text",
       "pluginOptions": {
         "i18n": {
           "localized": false
