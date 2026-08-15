@@ -73,6 +73,7 @@
 - **Volumes:** `strapi_db_data` (данные БД), `strapi_uploads` (загруженные изображения)
 - **Проброс кода:** `./backend` смонтирован в `/opt/app` как bind mount, поверх него анонимный том на `/opt/app/node_modules` — он защищает linux-сборку зависимостей из образа от хостовой macOS-версии. Правки на хосте подхватываются `develop`-режимом без пересборки; `docker compose up --build -d` нужен только при смене зависимостей. Content-types можно править через админку: Content-Type Builder пишет `schema.json` прямо в репозиторий.
 - **Сгенерированные артефакты:** `backend/types/generated/` (типы схемы, коммитятся — дают точные типы без запуска приложения), `backend/dist/` и `backend/.strapi/` (в `.gitignore`).
+- **Образ рассчитан только на разработку:** в `backend/Dockerfile` нет шага `npm run build` (его результат всё равно перекрывался bind mount'ом, а `npm run develop` собирает админку при старте), `CMD` — `npm run develop`. Для деплоя (фаза 8) понадобится отдельная продакшен-стадия: `npm run build` при сборке образа и `CMD ["npm", "start"]`, без bind mount.
 
 ### Прочая конфигурация
 - `config/plugins.ts`: политика загрузок — белый список MIME (изображения, видео, аудио, pdf, doc/docx, txt, csv) и чёрный список исполняемых типов; users-permissions с `jwtManagement: 'refresh'` и httpOnly-сессиями.
