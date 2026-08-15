@@ -14,9 +14,8 @@
   },
   "_review": {
     "uz_sources": {
-      "override": 175,
+      "override": 174,
       "wikidata": 67,
-      "none": 1,
       "translit-ru": 4
     },
     "descriptions_generated": 94,
@@ -29,9 +28,9 @@
     "counts": {
       "artworks": 100,
       "authors": 44,
-      "museums": 46,
+      "museums": 45,
       "countries": 11,
-      "categories": 20,
+      "categories": 21,
       "techniques": 5
     }
   },
@@ -272,21 +271,21 @@
       }
     },
     {
-      "wikidata_id": "Q653433",
-      "slug": "tokio-milliy-muzeyi",
+      "wikidata_id": "Q160236",
+      "slug": "metropoliten-sanat-muzeyi",
       "uz_source": "override",
       "translations": {
         "uz": {
-          "name": "Tokio milliy muzeyi",
-          "city": "Tokio"
+          "name": "Metropoliten san'at muzeyi",
+          "city": "Nyu-York"
         },
         "ru": {
-          "name": "Токийский национальный музей",
-          "city": "Tokio"
+          "name": "Метрополитен-музей",
+          "city": "Нью-Йорк"
         },
         "en": {
-          "name": "Tokyo National Museum",
-          "city": "Tokio"
+          "name": "Metropolitan Museum of Art",
+          "city": "New York City"
         }
       }
     },
@@ -439,25 +438,6 @@
         "en": {
           "name": "Musée d'Orsay",
           "city": "Paris"
-        }
-      }
-    },
-    {
-      "wikidata_id": "Q160236",
-      "slug": "metropoliten-sanat-muzeyi",
-      "uz_source": "override",
-      "translations": {
-        "uz": {
-          "name": "Metropoliten san'at muzeyi",
-          "city": "Nyu-York"
-        },
-        "ru": {
-          "name": "Метрополитен-музей",
-          "city": "Нью-Йорк"
-        },
-        "en": {
-          "name": "Metropolitan Museum of Art",
-          "city": "New York City"
         }
       }
     },
@@ -1256,6 +1236,21 @@
       }
     },
     {
+      "key": "orientalism",
+      "slug": "orientalizm",
+      "translations": {
+        "uz": {
+          "name": "Orientalizm"
+        },
+        "ru": {
+          "name": "Ориентализм"
+        },
+        "en": {
+          "name": "Orientalism"
+        }
+      }
+    },
+    {
       "key": "portrait",
       "slug": "portret",
       "translations": {
@@ -1305,7 +1300,7 @@
       "slug": "diniy-sanat",
       "translations": {
         "uz": {
-          "name": "Diniy san’at"
+          "name": "Diniy san'at"
         },
         "ru": {
           "name": "Религиозная живопись"
@@ -1320,7 +1315,7 @@
       "slug": "uygonish-davri",
       "translations": {
         "uz": {
-          "name": "Uyg’onish davri"
+          "name": "Uyg'onish davri"
         },
         "ru": {
           "name": "Возрождение"
@@ -2302,7 +2297,7 @@
       "width_cm": 197,
       "author": "Q127017",
       "museum": "Q183334",
-      "category": null,
+      "category": "realism",
       "technique": "oil-on-canvas",
       "source_url": "https://commons.wikimedia.org/wiki/File:1871_Vereshchagin_Apotheose_des_Krieges_anagoria.JPG",
       "license": "Public domain",
@@ -2337,7 +2332,7 @@
       "width_cm": 168,
       "author": "Q127017",
       "museum": "Q183334",
-      "category": null,
+      "category": "orientalism",
       "technique": "oil-on-canvas",
       "source_url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%B5%D1%80%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B0_(%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0).jpg",
       "license": "Public domain",
@@ -2372,7 +2367,7 @@
       "width_cm": 162.2,
       "author": "Q127017",
       "museum": "Q183334",
-      "category": null,
+      "category": "realism",
       "technique": "oil-on-canvas",
       "source_url": "https://commons.wikimedia.org/wiki/File:1871_Vereshchagin_In_der_Stadtmauer_anagoria.JPG",
       "license": "Public domain",
@@ -2406,7 +2401,7 @@
       "height_cm": 26,
       "width_cm": 38,
       "author": "Q5586",
-      "museum": "Q653433",
+      "museum": "Q160236",
       "category": "ukiyo-e",
       "technique": "woodblock-print",
       "source_url": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg",
@@ -3312,7 +3307,7 @@
       "wikidata_id": "Q2282256",
       "slug": "irislar",
       "popularity": 43,
-      "painted_year": 198,
+      "painted_year": 1889,
       "height_cm": 74.3,
       "width_cm": 94.3,
       "author": "Q5582",
@@ -3326,7 +3321,7 @@
       "translations": {
         "uz": {
           "title": "Irislar",
-          "description": "Vinsent van Gog asari, 198-yil. Moybo'yoq, xolst. Getti muzeyi to'plamida saqlanadi."
+          "description": "Vinsent van Gog asari, 1889-yil. Moybo'yoq, xolst. Getti muzeyi to'plamida saqlanadi."
         },
         "ru": {
           "title": "Ирисы"
@@ -3336,7 +3331,7 @@
         }
       },
       "image": {
-        "file_name": "irislar-198.jpg",
+        "file_name": "irislar-1889.jpg",
         "mime": "image/jpeg",
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Irises-Vincent_van_Gogh.jpg/1920px-Irises-Vincent_van_Gogh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 1600,

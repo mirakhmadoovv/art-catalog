@@ -378,7 +378,7 @@ async function upsertLocalized(strapi, uid, { findPrimary, shared, translations 
  * wikidata_id даже вне --update: это точечный бэкфилл ключа, а не перезапись
  * контента, так что ручные правки из админки уцелеют.
  */
-function findByStableKey(strapi, uid, { wikidataId, nameField, nameValue }) {
+function findByStableKey(strapi, uid, { wikidataId, slug, nameField, nameValue }) {
   return async () => {
     const api = docs(strapi, uid);
 
@@ -390,6 +390,20 @@ function findByStableKey(strapi, uid, { wikidataId, nameField, nameValue }) {
         limit: 1,
       });
       if (byQid) return byQid;
+    }
+
+    // У категорий и техник нет wikidata_id: они курируемые, с собственным
+    // ключом. Ищем по слагу — он выведен из этого ключа и переживает
+    // переименование, а вот поиск по отображаемому имени ломается на первой
+    // же правке формулировки и приводит к попытке создать дубль.
+    if (slug) {
+      const [bySlug] = await api.findMany({
+        filters: { slug },
+        locale: PRIMARY_LOCALE,
+        status: 'published',
+        limit: 1,
+      });
+      if (bySlug) return bySlug;
     }
 
     const [byName] = await api.findMany({
@@ -442,6 +456,7 @@ async function seed(strapi) {
       const { documentId, action } = await upsertLocalized(strapi, uid, {
         findPrimary: findByStableKey(strapi, uid, {
           wikidataId: item.wikidata_id,
+          slug: item.slug,
           nameField: 'name',
           nameValue: item.translations[PRIMARY_LOCALE].name,
         }),
@@ -468,6 +483,7 @@ async function seed(strapi) {
     const { documentId, action } = await upsertLocalized(strapi, 'api::author.author', {
       findPrimary: findByStableKey(strapi, 'api::author.author', {
         wikidataId: author.wikidata_id,
+        slug: author.slug,
         nameField: 'name',
         nameValue: author.translations[PRIMARY_LOCALE].name,
       }),

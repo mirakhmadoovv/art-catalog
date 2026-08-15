@@ -34,13 +34,26 @@ done
 [ -n "${MISMATCH:-}" ] && problem "у «$MISMATCH» локали разошлись — есть недосозданные переводы"
 
 echo
-echo "=== Связи и изображения (0 — норма; у категории допустимы единичные пропуски)"
+# Пустая связь — не всегда ошибка: у части работ Wikidata просто не знает
+# музея, а материал не ложится в наш курируемый справочник техник. Но если
+# таких работ много, значит белый список отстал от данных.
+echo "=== Связи и изображения (единичные пропуски законны, массовые — нет)"
+TOLERANCE=5
 for rel in author museum category technique; do
   n=$(psql_q "select count(*) from artworks a
               where a.published_at is not null and a.locale='uz'
                 and not exists (select 1 from artworks_${rel}_lnk l where l.artwork_id = a.id);")
-  printf '  без %-10s %s\n' "$rel:" "$n"
-  [ "$rel" != "category" ] && [ "$n" != "0" ] && problem "$n картин без связи «$rel»"
+  printf '  без %-10s %s' "$rel:" "$n"
+  if [ "$n" != "0" ]; then
+    psql_q "select string_agg(a.slug, ', ') from artworks a
+            where a.published_at is not null and a.locale='uz'
+              and not exists (select 1 from artworks_${rel}_lnk l where l.artwork_id = a.id);" |
+      sed 's/^/  -> /' | tr -d '\n'
+  fi
+  echo
+  # Автор обязателен всегда: работа без автора — это дефект отбора.
+  [ "$rel" = "author" ] && [ "$n" != "0" ] && problem "$n картин без автора"
+  [ "$rel" != "author" ] && [ "$n" -gt "$TOLERANCE" ] && problem "$n картин без «$rel» — белый список отстал от данных"
 done
 no_image=$(psql_q "select count(*) from artworks a
                    where a.published_at is not null and a.locale='uz'

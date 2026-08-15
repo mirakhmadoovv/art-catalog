@@ -113,7 +113,7 @@ const GENRE_TO_CATEGORY = {
 };
 
 const CATEGORIES = {
-  renaissance: { uz: 'Uyg’onish davri', ru: 'Возрождение', en: 'Renaissance' },
+  renaissance: { uz: "Uyg'onish davri", ru: 'Возрождение', en: 'Renaissance' },
   baroque: { uz: 'Barokko', ru: 'Барокко', en: 'Baroque' },
   mannerism: { uz: 'Manyerizm', ru: 'Маньеризм', en: 'Mannerism' },
   rococo: { uz: 'Rokoko', ru: 'Рококо', en: 'Rococo' },
@@ -130,7 +130,7 @@ const CATEGORIES = {
   surrealism: { uz: 'Syurrealizm', ru: 'Сюрреализм', en: 'Surrealism' },
   orientalism: { uz: 'Orientalizm', ru: 'Ориентализм', en: 'Orientalism' },
   'ukiyo-e': { uz: 'Ukiyo-e', ru: 'Укиё-э', en: 'Ukiyo-e' },
-  'religious-art': { uz: 'Diniy san’at', ru: 'Религиозная живопись', en: 'Religious art' },
+  'religious-art': { uz: "Diniy san'at", ru: 'Религиозная живопись', en: 'Religious art' },
   'mythological-painting': { uz: 'Mifologik janr', ru: 'Мифологическая живопись', en: 'Mythological painting' },
   portrait: { uz: 'Portret', ru: 'Портрет', en: 'Portrait' },
   landscape: { uz: 'Manzara', ru: 'Пейзаж', en: 'Landscape' },
@@ -314,6 +314,7 @@ function build(cache, overrides, options) {
     unmapped: { material: new Map(), movement: new Map(), genre: new Map() },
     dropped: { notPublicDomain: 0, noImage: 0, noAuthor: 0, badDimensions: 0 },
     noExactYear: 0,
+    implausibleYears: [],
     uzSources: {},
   };
   const bump = (obj, key) => { obj[key] = (obj[key] || 0) + 1; };
@@ -404,7 +405,14 @@ function build(cache, overrides, options) {
     // (у ренессанса это обычное дело) оставляем пустым: «1490» вместо
     // «1490-е» — это выдуманная точность. Работу при этом не выбрасываем,
     // painted_year необязателен, а без них набор лишился бы половины классики.
-    const year = yearOf(entity, P.inception);
+    // Даты в Wikidata бывают просто опечатками: у «Ирисов» Ван Гога стоит
+    // +0198 вместо 1889. Год вне разумного диапазона считаем неизвестным
+    // и сообщаем — молча показать «198» хуже, чем не показать ничего.
+    let year = fixups[qid]?.painted_year ?? yearOf(entity, P.inception);
+    if (year != null && (year < 1000 || year > new Date().getFullYear())) {
+      review.implausibleYears.push(`${qid} (${label(qid)}): ${year}`);
+      year = null;
+    }
     if (year == null) review.noExactYear++;
 
     candidates.push({
@@ -682,6 +690,11 @@ function build(cache, overrides, options) {
   /* --- 4. проверки -------------------------------------------------- */
 
   const clean = (ref) => { const { _names, ...rest } = ref; return rest; };
+
+  if (review.implausibleYears.length) {
+    log(`неправдоподобные даты в Wikidata (год не проставлен, нужен fixup):`);
+    review.implausibleYears.forEach((line) => log(`   · ${line}`));
+  }
 
   const noCategory = out.filter((a) => !a.category).length;
   const noTechnique = out.filter((a) => !a.technique).length;
