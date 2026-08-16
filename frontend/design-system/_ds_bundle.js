@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"DesignSystem_9b75da","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Rule","sourcePath":"components/core/Rule.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"EmptyState","sourcePath":"components/feedback/EmptyState.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"SearchField","sourcePath":"components/forms/SearchField.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"ArtworkCard","sourcePath":"components/gallery/ArtworkCard.jsx"},{"name":"CollectionTile","sourcePath":"components/gallery/CollectionTile.jsx"},{"name":"ImageFrame","sourcePath":"components/gallery/ImageFrame.jsx"},{"name":"WallPlate","sourcePath":"components/gallery/WallPlate.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumb.jsx"},{"name":"LanguageSwitcher","sourcePath":"components/navigation/LanguageSwitcher.jsx"},{"name":"NavBar","sourcePath":"components/navigation/NavBar.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"327aa01a28d3","components/core/Button.jsx":"471f1393a846","components/core/Icon.jsx":"bffc129b5503","components/core/IconButton.jsx":"a28f4f1452e7","components/core/Rule.jsx":"ba59d1273c4c","components/core/Tag.jsx":"07b830583931","components/feedback/Dialog.jsx":"30dc6b6a40f6","components/feedback/EmptyState.jsx":"0ebdf669f60c","components/feedback/Tooltip.jsx":"688b50965b91","components/forms/Checkbox.jsx":"a24a7266bc3a","components/forms/Input.jsx":"442500a94bd4","components/forms/SearchField.jsx":"91a29848f2c9","components/forms/Select.jsx":"727caca48098","components/forms/Switch.jsx":"2a5738292f42","components/gallery/ArtworkCard.jsx":"611db2ad3ba3","components/gallery/CollectionTile.jsx":"6535124fae37","components/gallery/ImageFrame.jsx":"2a1ded1883b2","components/gallery/WallPlate.jsx":"b5600ea29954","components/navigation/Breadcrumb.jsx":"7cd4eaa6086b","components/navigation/LanguageSwitcher.jsx":"c210410e9e6f","components/navigation/NavBar.jsx":"49b762eac9d2","components/navigation/Pagination.jsx":"7e80579fc357","components/navigation/Tabs.jsx":"0a5c7836dffb","ui_kits/catalog/App.jsx":"1ff3f62e2109","ui_kits/catalog/Author.jsx":"a2e7483a98fd","ui_kits/catalog/Catalog.jsx":"9e939847cf6b","ui_kits/catalog/Work.jsx":"ee9ab89f5896","ui_kits/catalog/data.js":"a79ccb69acbd"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"DesignSystem_9b75da","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Rule","sourcePath":"components/core/Rule.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"EmptyState","sourcePath":"components/feedback/EmptyState.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"SearchField","sourcePath":"components/forms/SearchField.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"ArtworkCard","sourcePath":"components/gallery/ArtworkCard.jsx"},{"name":"CollectionTile","sourcePath":"components/gallery/CollectionTile.jsx"},{"name":"ImageFrame","sourcePath":"components/gallery/ImageFrame.jsx"},{"name":"WallPlate","sourcePath":"components/gallery/WallPlate.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumb.jsx"},{"name":"LanguageSwitcher","sourcePath":"components/navigation/LanguageSwitcher.jsx"},{"name":"NavBar","sourcePath":"components/navigation/NavBar.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"327aa01a28d3","components/core/Button.jsx":"471f1393a846","components/core/Icon.jsx":"bffc129b5503","components/core/IconButton.jsx":"a28f4f1452e7","components/core/Rule.jsx":"ba59d1273c4c","components/core/Tag.jsx":"07b830583931","components/feedback/Dialog.jsx":"30dc6b6a40f6","components/feedback/EmptyState.jsx":"0ebdf669f60c","components/feedback/Tooltip.jsx":"688b50965b91","components/forms/Checkbox.jsx":"a24a7266bc3a","components/forms/Input.jsx":"442500a94bd4","components/forms/SearchField.jsx":"91a29848f2c9","components/forms/Select.jsx":"727caca48098","components/forms/Switch.jsx":"2a5738292f42","components/gallery/ArtworkCard.jsx":"611db2ad3ba3","components/gallery/CollectionTile.jsx":"6535124fae37","components/gallery/ImageFrame.jsx":"2a1ded1883b2","components/gallery/WallPlate.jsx":"12233bce754c","components/navigation/Breadcrumb.jsx":"7cd4eaa6086b","components/navigation/LanguageSwitcher.jsx":"c210410e9e6f","components/navigation/NavBar.jsx":"49b762eac9d2","components/navigation/Pagination.jsx":"7e80579fc357","components/navigation/Tabs.jsx":"0a5c7836dffb","ui_kits/catalog-mobile/FilterSheet.jsx":"6ffaa6d3b92f","ui_kits/catalog-mobile/MobileApp.jsx":"a1b5522942da","ui_kits/catalog-mobile/MobileAuthor.jsx":"7d89cdc60ddb","ui_kits/catalog-mobile/MobileCatalog.jsx":"949d54e9fbe5","ui_kits/catalog-mobile/MobileWork.jsx":"a349587e6a44","ui_kits/catalog/App.jsx":"1ff3f62e2109","ui_kits/catalog/Author.jsx":"a2e7483a98fd","ui_kits/catalog/Catalog.jsx":"9e939847cf6b","ui_kits/catalog/Work.jsx":"ee9ab89f5896","ui_kits/catalog/data.js":"a79ccb69acbd"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -1187,19 +1187,26 @@ function WallPlate({
   inventory,
   credit,
   rows = [],
+  dense = false,
   style
 }) {
   const line = (k, v) => v ? /*#__PURE__*/React.createElement("div", {
     key: k,
-    style: {
+    style: dense ? {
+      display: 'block',
+      padding: '9px 0',
+      borderTop: '1px solid var(--line-hairline)'
+    } : {
       display: 'grid',
-      gridTemplateColumns: '112px 1fr',
+      gridTemplateColumns: '112px minmax(0, 1fr)',
       gap: 'var(--sp-3)',
       padding: '7px 0',
       borderTop: '1px solid var(--line-hairline)'
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
+      display: dense ? 'block' : 'inline',
+      marginBottom: dense ? 4 : 0,
       font: 'var(--type-label)',
       textTransform: 'uppercase',
       letterSpacing: 'var(--ls-label)',
@@ -1207,6 +1214,7 @@ function WallPlate({
     }
   }, k), /*#__PURE__*/React.createElement("span", {
     style: {
+      display: dense ? 'block' : 'inline',
       fontSize: 'var(--fs-body-sm)',
       color: 'var(--text-body)'
     }
@@ -1577,6 +1585,823 @@ function Tabs({
 }
 Object.assign(__ds_scope, { Tabs });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/Tabs.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/catalog-mobile/FilterSheet.jsx
+try { (() => {
+const {
+  Checkbox,
+  Button,
+  IconButton,
+  Rule
+} = window.DesignSystem_9b75da || {};
+
+/** Full-height filter sheet, entered from the sticky toolbar. */
+function FilterSheet({
+  open,
+  sel,
+  onToggle,
+  onReset,
+  onClose,
+  resultCount
+}) {
+  const t = T.UZ;
+  if (!open) return null;
+  const countFor = (key, v) => WORKS.filter(w => w[key] === v && FACETS.every(f => f.key === key || !sel[f.key].length || sel[f.key].includes(w[f.key]))).length;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'fixed',
+      top: 0,
+      bottom: 0,
+      left: '50%',
+      transform: 'translateX(-50%)',
+      width: '100%',
+      maxWidth: 390,
+      zIndex: 'var(--z-overlay)',
+      display: 'flex',
+      flexDirection: 'column',
+      background: 'var(--ink-900)',
+      backgroundImage: 'var(--texture-paper)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 'var(--sp-4)',
+      padding: '14px 16px',
+      borderBottom: '1px solid var(--gild-line)',
+      flex: '0 0 auto'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      font: 'var(--type-label)',
+      textTransform: 'uppercase',
+      letterSpacing: 'var(--ls-eyebrow)',
+      color: 'var(--brass-400)'
+    }
+  }, t.filters), /*#__PURE__*/React.createElement(IconButton, {
+    icon: "x",
+    label: "Yopish",
+    size: "sm",
+    variant: "bare",
+    onClick: onClose
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      overflowY: 'auto',
+      padding: '4px 16px 20px'
+    }
+  }, FACETS.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: f.key,
+    style: {
+      padding: 'var(--sp-5) 0',
+      borderBottom: i === FACETS.length - 1 ? 'none' : '1px solid var(--line-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: 'var(--type-label)',
+      textTransform: 'uppercase',
+      letterSpacing: 'var(--ls-label)',
+      color: 'var(--text-faint)',
+      marginBottom: 'var(--sp-3)'
+    }
+  }, f.label), f.values.map(v => /*#__PURE__*/React.createElement(Checkbox, {
+    key: v,
+    label: f.labelOf ? f.labelOf(v) : v,
+    count: countFor(f.key, v),
+    checked: sel[f.key].includes(v),
+    onChange: () => onToggle(f.key, v),
+    style: {
+      padding: '11px 0'
+    }
+  }))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: '0 0 auto',
+      display: 'flex',
+      gap: 'var(--sp-3)',
+      padding: '12px 16px',
+      borderTop: '1px solid var(--line-hairline)',
+      background: 'var(--ink-1000)'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "quiet",
+    size: "lg",
+    onClick: onReset,
+    style: {
+      flex: '0 0 auto'
+    }
+  }, t.reset), /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    size: "lg",
+    fullWidth: true,
+    onClick: onClose
+  }, String(resultCount).padStart(2, '0'), " ", t.results)));
+}
+Object.assign(window, {
+  FilterSheet
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/catalog-mobile/FilterSheet.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/catalog-mobile/MobileApp.jsx
+try { (() => {
+const {
+  LanguageSwitcher,
+  IconButton,
+  Rule
+} = window.DesignSystem_9b75da || {};
+function MobileApp() {
+  const t = T.UZ;
+  const [lang, setLang] = React.useState('UZ');
+  const [menu, setMenu] = React.useState(false);
+  const [route, setRoute] = React.useState({
+    name: 'catalog'
+  });
+  const go = r => {
+    setRoute(r);
+    setMenu(false);
+    window.scrollTo(0, 0);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      overflowX: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement("header", {
+    style: {
+      position: 'sticky',
+      top: 0,
+      zIndex: 'calc(var(--z-sticky) + 1)',
+      height: 56,
+      flex: '0 0 auto',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      padding: '0 12px 0 16px',
+      background: 'rgba(11,9,7,.9)',
+      backdropFilter: 'var(--blur-chrome)',
+      WebkitBackdropFilter: 'var(--blur-chrome)',
+      borderBottom: '1px solid var(--line-hairline)'
+    }
+  }, route.name === 'catalog' ? /*#__PURE__*/React.createElement(IconButton, {
+    icon: "menu",
+    label: "Menyu",
+    size: "sm",
+    variant: "bare",
+    onClick: () => setMenu(true)
+  }) : /*#__PURE__*/React.createElement(IconButton, {
+    icon: "chevron-left",
+    label: "Orqaga",
+    size: "sm",
+    variant: "bare",
+    onClick: () => go({
+      name: 'catalog'
+    })
+  }), /*#__PURE__*/React.createElement("div", {
+    onClick: () => go({
+      name: 'catalog'
+    }),
+    style: {
+      flex: 1,
+      fontFamily: 'var(--font-display)',
+      fontSize: 'var(--fs-body-lg)',
+      fontWeight: 'var(--fw-medium)',
+      letterSpacing: '0.14em',
+      color: 'var(--parchment-100)',
+      cursor: 'pointer'
+    }
+  }, "JONLI MUZEY"), /*#__PURE__*/React.createElement(LanguageSwitcher, {
+    value: lang,
+    onChange: setLang,
+    variant: "menu"
+  })), lang !== 'UZ' && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '9px 16px',
+      background: 'var(--oxblood-900)',
+      borderBottom: '1px solid var(--oxblood-700)',
+      font: 'var(--type-plate)',
+      color: 'var(--parchment-300)'
+    }
+  }, lang, " lokali hali to\u2018ldirilmagan \u2014 matnlar uz lokalida."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, route.name === 'catalog' && /*#__PURE__*/React.createElement(MobileCatalog, {
+    onOpenWork: id => go({
+      name: 'work',
+      id
+    }),
+    onOpenAuthor: id => go({
+      name: 'author',
+      id
+    })
+  }), route.name === 'work' && /*#__PURE__*/React.createElement(MobileWork, {
+    work: WORKS.find(w => w.id === route.id),
+    onOpenWork: id => go({
+      name: 'work',
+      id
+    }),
+    onOpenAuthor: id => go({
+      name: 'author',
+      id
+    }),
+    onCatalog: () => go({
+      name: 'catalog'
+    })
+  }), route.name === 'author' && /*#__PURE__*/React.createElement(MobileAuthor, {
+    author: AUTHORS[route.id],
+    onOpenWork: id => go({
+      name: 'work',
+      id
+    }),
+    onCatalog: () => go({
+      name: 'catalog'
+    })
+  })), route.name === 'catalog' && /*#__PURE__*/React.createElement("footer", {
+    style: {
+      borderTop: '1px solid var(--line-hairline)',
+      background: 'var(--ink-1000)',
+      padding: '24px 16px 28px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-display)',
+      fontSize: 'var(--fs-body-lg)',
+      letterSpacing: '0.14em',
+      color: 'var(--parchment-100)'
+    }
+  }, "JONLI MUZEY"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: '10px 0 0',
+      fontSize: 'var(--fs-body-sm)',
+      color: 'var(--text-faint)'
+    }
+  }, "To\u2018plamning raqamli katalogi. Ma\u2019lumotlar Strapi\u2019dan olinadi.")), menu && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'fixed',
+      top: 0,
+      bottom: 0,
+      left: '50%',
+      transform: 'translateX(-50%)',
+      width: '100%',
+      maxWidth: 390,
+      zIndex: 'var(--z-overlay)',
+      background: 'var(--surface-overlay)',
+      backdropFilter: 'var(--blur-overlay)',
+      WebkitBackdropFilter: 'var(--blur-overlay)'
+    },
+    onClick: () => setMenu(false)
+  }, /*#__PURE__*/React.createElement("nav", {
+    onClick: e => e.stopPropagation(),
+    style: {
+      width: '82%',
+      maxWidth: 320,
+      height: '100%',
+      padding: '18px 20px',
+      background: 'var(--espresso-700)',
+      backgroundImage: 'var(--texture-paper)',
+      borderRight: '1px solid var(--gild-line)',
+      boxShadow: 'var(--shadow-overlay)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: 26
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-display)',
+      fontSize: 'var(--fs-body-lg)',
+      letterSpacing: '0.14em',
+      color: 'var(--parchment-100)'
+    }
+  }, "JONLI MUZEY"), /*#__PURE__*/React.createElement(IconButton, {
+    icon: "x",
+    label: "Yopish",
+    size: "sm",
+    variant: "bare",
+    onClick: () => setMenu(false)
+  })), [t.catalog, t.authors, t.museums, t.about].map((l, i) => /*#__PURE__*/React.createElement("div", {
+    key: l,
+    onClick: () => go({
+      name: 'catalog'
+    }),
+    style: {
+      padding: '15px 0',
+      borderTop: i ? '1px solid var(--line-hairline)' : 'none',
+      fontFamily: 'var(--font-display)',
+      fontSize: 'var(--fs-title-2)',
+      fontWeight: 'var(--fw-light)',
+      color: i === 0 ? 'var(--brass-300)' : 'var(--text-body)',
+      cursor: 'pointer'
+    }
+  }, l)), /*#__PURE__*/React.createElement(Rule, {
+    gilded: true,
+    style: {
+      margin: '24px 0 16px'
+    }
+  }), /*#__PURE__*/React.createElement(LanguageSwitcher, {
+    value: lang,
+    onChange: setLang
+  }))));
+}
+Object.assign(window, {
+  MobileApp
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/catalog-mobile/MobileApp.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/catalog-mobile/MobileAuthor.jsx
+try { (() => {
+const {
+  ArtworkCard,
+  Breadcrumb,
+  Badge
+} = window.DesignSystem_9b75da || {};
+function MobileAuthor({
+  author,
+  onOpenWork,
+  onCatalog
+}) {
+  const t = T.UZ;
+  const works = WORKS.filter(w => w.author === author.id);
+  const years = works.map(w => w.year);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '14px 16px 32px'
+    }
+  }, /*#__PURE__*/React.createElement(Breadcrumb, {
+    items: [{
+      label: t.catalog,
+      onClick: onCatalog
+    }, {
+      label: t.authors,
+      onClick: onCatalog
+    }]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: 'var(--type-label)',
+      textTransform: 'uppercase',
+      letterSpacing: 'var(--ls-eyebrow)',
+      color: 'var(--brass-400)',
+      marginTop: 24
+    }
+  }, author.country), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      margin: '12px 0 0',
+      fontFamily: 'var(--font-display)',
+      fontWeight: 'var(--fw-light)',
+      fontSize: 'var(--fs-display-3)',
+      lineHeight: 1.06,
+      color: 'var(--text-display)'
+    }
+  }, author.name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 8,
+      font: 'var(--type-plate)',
+      color: 'var(--text-muted)'
+    }
+  }, author.dates), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 16,
+      fontSize: 'var(--fs-body-sm)',
+      color: 'var(--text-muted)'
+    }
+  }, author.note), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '6px var(--sp-5)',
+      padding: '12px 0',
+      borderTop: '1px solid var(--line-hairline)',
+      borderBottom: '1px solid var(--line-hairline)',
+      font: 'var(--type-plate)',
+      color: 'var(--text-faint)'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, String(works.length).padStart(2, '0'), " ", t.results), /*#__PURE__*/React.createElement("span", null, Math.min(...years), "\u2013", Math.max(...years))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: 'var(--type-label)',
+      textTransform: 'uppercase',
+      letterSpacing: 'var(--ls-eyebrow)',
+      color: 'var(--brass-400)',
+      margin: '24px 0 14px'
+    }
+  }, t.works), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: 'var(--sp-5)'
+    }
+  }, works.map(w => /*#__PURE__*/React.createElement(ArtworkCard, {
+    key: w.id,
+    title: w.title,
+    artist: MUSEUMS[w.museum].name,
+    year: w.year,
+    medium: w.technique,
+    inventory: fmtSize(w),
+    ratio: "4 / 3",
+    contain: w.ratio,
+    reserveTitleLines: 0,
+    badge: /*#__PURE__*/React.createElement(Badge, {
+      tone: "neutral"
+    }, w.genre),
+    onClick: () => onOpenWork(w.id),
+    style: {
+      padding: 0
+    }
+  }))));
+}
+Object.assign(window, {
+  MobileAuthor
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/catalog-mobile/MobileAuthor.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/catalog-mobile/MobileCatalog.jsx
+try { (() => {
+const {
+  SearchField,
+  Tag,
+  Button,
+  IconButton,
+  ArtworkCard,
+  Rule,
+  EmptyState,
+  Icon
+} = window.DesignSystem_9b75da || {};
+function MobileCatalog({
+  onOpenWork,
+  onOpenAuthor
+}) {
+  const t = T.UZ;
+  const [sel, setSel] = React.useState({
+    genre: [],
+    country: [],
+    museum: [],
+    technique: []
+  });
+  const [q, setQ] = React.useState('');
+  const [sheet, setSheet] = React.useState(false);
+  const toggle = (key, v) => setSel(s => ({
+    ...s,
+    [key]: s[key].includes(v) ? s[key].filter(x => x !== v) : [...s[key], v]
+  }));
+  const reset = () => {
+    setSel({
+      genre: [],
+      country: [],
+      museum: [],
+      technique: []
+    });
+    setQ('');
+  };
+  const results = WORKS.filter(w => FACETS.every(f => !sel[f.key].length || sel[f.key].includes(w[f.key])) && (!q || `${w.title} ${AUTHORS[w.author].name} ${MUSEUMS[w.museum].name}`.toLowerCase().includes(q.toLowerCase())));
+  const chips = FACETS.flatMap(f => sel[f.key].map(v => ({
+    key: f.key,
+    v,
+    label: f.labelOf ? f.labelOf(v) : v
+  })));
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'sticky',
+      top: 56,
+      zIndex: 'var(--z-sticky)',
+      padding: '12px 16px',
+      background: 'rgba(11,9,7,.94)',
+      backdropFilter: 'var(--blur-chrome)',
+      WebkitBackdropFilter: 'var(--blur-chrome)',
+      borderBottom: '1px solid var(--line-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      alignItems: 'stretch'
+    }
+  }, /*#__PURE__*/React.createElement(SearchField, {
+    style: {
+      flex: 1,
+      minWidth: 0
+    },
+    placeholder: t.search,
+    value: q,
+    onChange: e => setQ(e.target.value)
+  }), /*#__PURE__*/React.createElement(Button, {
+    variant: chips.length ? 'primary' : 'quiet',
+    size: "md",
+    onClick: () => setSheet(true),
+    iconLeft: /*#__PURE__*/React.createElement(Icon, {
+      name: "sliders-horizontal",
+      size: 14
+    }),
+    style: {
+      flex: '0 0 auto',
+      padding: '0 14px'
+    }
+  }, chips.length ? String(chips.length) : t.filters)), chips.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      marginTop: 10,
+      overflowX: 'auto',
+      paddingBottom: 2
+    }
+  }, chips.map(c => /*#__PURE__*/React.createElement(Tag, {
+    key: c.key + c.v,
+    selected: true,
+    onRemove: () => toggle(c.key, c.v),
+    style: {
+      flex: '0 0 auto'
+    }
+  }, c.label)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '16px 16px 32px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'baseline',
+      marginBottom: 10,
+      font: 'var(--type-plate)',
+      color: 'var(--text-muted)'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, String(results.length).padStart(2, '0'), " ", t.results), /*#__PURE__*/React.createElement("span", {
+    onClick: reset,
+    style: {
+      color: 'var(--text-faint)',
+      cursor: 'pointer',
+      display: chips.length || q ? 'block' : 'none'
+    }
+  }, t.reset)), /*#__PURE__*/React.createElement(Rule, {
+    style: {
+      marginBottom: 16
+    }
+  }), results.length ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: 'var(--sp-5)'
+    }
+  }, results.map(w => /*#__PURE__*/React.createElement(ArtworkCard, {
+    key: w.id,
+    title: w.title,
+    artist: AUTHORS[w.author].name,
+    year: w.year,
+    medium: w.genre,
+    inventory: fmtSize(w),
+    ratio: "4 / 3",
+    contain: w.ratio,
+    reserveTitleLines: 0,
+    onClick: () => onOpenWork(w.id),
+    style: {
+      padding: 0
+    }
+  }))) : /*#__PURE__*/React.createElement(EmptyState, {
+    title: t.empty,
+    body: t.emptyBody,
+    action: /*#__PURE__*/React.createElement(Button, {
+      variant: "gilded",
+      size: "sm",
+      onClick: reset
+    }, t.reset),
+    style: {
+      padding: 'var(--sp-7) var(--sp-4)'
+    }
+  })), /*#__PURE__*/React.createElement(FilterSheet, {
+    open: sheet,
+    sel: sel,
+    onToggle: toggle,
+    onReset: reset,
+    onClose: () => setSheet(false),
+    resultCount: results.length
+  }));
+}
+Object.assign(window, {
+  MobileCatalog
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/catalog-mobile/MobileCatalog.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/catalog-mobile/MobileWork.jsx
+try { (() => {
+const {
+  ImageFrame,
+  WallPlate,
+  Badge,
+  Button,
+  IconButton,
+  Breadcrumb,
+  Rule,
+  ArtworkCard,
+  Icon
+} = window.DesignSystem_9b75da || {};
+function MobileWork({
+  work,
+  onOpenWork,
+  onOpenAuthor,
+  onCatalog
+}) {
+  const t = T.UZ;
+  const [saved, setSaved] = React.useState(false);
+  const author = AUTHORS[work.author];
+  const museum = MUSEUMS[work.museum];
+  const more = WORKS.filter(w => w.author === work.author && w.id !== work.id);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      paddingBottom: 84
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '14px 16px 12px'
+    }
+  }, /*#__PURE__*/React.createElement(Breadcrumb, {
+    items: [{
+      label: t.catalog,
+      onClick: onCatalog
+    }, {
+      label: author.name,
+      onClick: () => onOpenAuthor(author.id)
+    }]
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      padding: '0 16px'
+    }
+  }, /*#__PURE__*/React.createElement(ImageFrame, {
+    src: work.image,
+    alt: work.title,
+    ratio: "4 / 3",
+    contain: work.ratio
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      top: 14,
+      left: 30
+    }
+  }, /*#__PURE__*/React.createElement(Badge, {
+    tone: "brass"
+  }, work.genre)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      right: 30,
+      bottom: 14,
+      display: 'flex',
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement(IconButton, {
+    icon: "zoom-in",
+    label: "Kattalashtirish",
+    variant: "solid"
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      padding: '10px 16px 0',
+      font: 'var(--type-plate)',
+      color: 'var(--text-faint)'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, fmtSize(work)), /*#__PURE__*/React.createElement("span", null, work.ratio.toFixed(2), " : 1")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '22px 16px 0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: 'var(--type-label)',
+      textTransform: 'uppercase',
+      letterSpacing: 'var(--ls-eyebrow)',
+      color: 'var(--brass-400)'
+    }
+  }, work.year), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      margin: '12px 0 0',
+      fontFamily: 'var(--font-display)',
+      fontWeight: 'var(--fw-light)',
+      fontSize: 'var(--fs-title-1)',
+      lineHeight: 1.1,
+      color: 'var(--text-display)',
+      textWrap: 'pretty'
+    }
+  }, work.title), /*#__PURE__*/React.createElement("div", {
+    onClick: () => onOpenAuthor(author.id),
+    style: {
+      marginTop: 12,
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 8,
+      padding: '6px 0',
+      cursor: 'pointer',
+      fontFamily: 'var(--font-display)',
+      fontStyle: 'italic',
+      fontSize: 'var(--fs-body-lg)',
+      color: 'var(--brass-300)',
+      borderBottom: '1px solid var(--gild-line)'
+    }
+  }, author.name, /*#__PURE__*/React.createElement(Icon, {
+    name: "arrow-right",
+    size: 13
+  })), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 18,
+      fontSize: 'var(--fs-body)',
+      color: 'var(--text-body)'
+    }
+  }, work.description), /*#__PURE__*/React.createElement(WallPlate, {
+    dense: true,
+    style: {
+      marginTop: 4
+    },
+    rows: [{
+      label: t.genre,
+      value: work.genre
+    }, {
+      label: t.technique,
+      value: work.technique
+    }, {
+      label: t.size,
+      value: fmtSize(work)
+    }, {
+      label: t.museum,
+      value: museum.name
+    }, {
+      label: t.city,
+      value: work.city
+    }, {
+      label: t.country,
+      value: work.country
+    }]
+  })), more.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '28px 16px 0'
+    }
+  }, /*#__PURE__*/React.createElement(Rule, {
+    gilded: true,
+    style: {
+      marginBottom: 20
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: 'var(--type-label)',
+      textTransform: 'uppercase',
+      letterSpacing: 'var(--ls-eyebrow)',
+      color: 'var(--brass-400)',
+      marginBottom: 14
+    }
+  }, t.allWorks), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 14,
+      overflowX: 'auto',
+      paddingBottom: 4
+    }
+  }, more.map(w => /*#__PURE__*/React.createElement(ArtworkCard, {
+    key: w.id,
+    title: w.title,
+    artist: String(w.year),
+    medium: w.genre,
+    ratio: "4 / 3",
+    contain: w.ratio,
+    reserveTitleLines: 2,
+    onClick: () => onOpenWork(w.id),
+    style: {
+      padding: 0,
+      flex: '0 0 62%'
+    }
+  })))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'fixed',
+      bottom: 0,
+      left: '50%',
+      transform: 'translateX(-50%)',
+      width: '100%',
+      maxWidth: 390,
+      zIndex: 'var(--z-sticky)',
+      display: 'flex',
+      gap: 10,
+      padding: '12px 16px',
+      background: 'rgba(7,5,4,.94)',
+      backdropFilter: 'var(--blur-chrome)',
+      WebkitBackdropFilter: 'var(--blur-chrome)',
+      borderTop: '1px solid var(--line-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    size: "lg",
+    fullWidth: true
+  }, "Tasvir so\u2018rash"), /*#__PURE__*/React.createElement(IconButton, {
+    icon: "bookmark",
+    label: "Saqlash",
+    size: "lg",
+    active: saved,
+    onClick: () => setSaved(!saved)
+  }), /*#__PURE__*/React.createElement(IconButton, {
+    icon: "share-2",
+    label: "Ulashish",
+    size: "lg"
+  })));
+}
+Object.assign(window, {
+  MobileWork
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/catalog-mobile/MobileWork.jsx", error: String((e && e.message) || e) }); }
 
 // ui_kits/catalog/App.jsx
 try { (() => {

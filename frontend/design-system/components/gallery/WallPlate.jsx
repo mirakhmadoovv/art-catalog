@@ -1,11 +1,13 @@
 import React from 'react';
 
 /** Museum wall label: the canonical way to present a work's tombstone data. */
-export function WallPlate({ title, artist, dates, medium, dimensions, inventory, credit, rows = [], style }) {
+export function WallPlate({ title, artist, dates, medium, dimensions, inventory, credit, rows = [], dense = false, style }) {
   const line = (k, v) => v ? (
-    <div key={k} style={{ display: 'grid', gridTemplateColumns: '112px 1fr', gap: 'var(--sp-3)', padding: '7px 0', borderTop: '1px solid var(--line-hairline)' }}>
-      <span style={{ font: 'var(--type-label)', textTransform: 'uppercase', letterSpacing: 'var(--ls-label)', color: 'var(--text-faint)' }}>{k}</span>
-      <span style={{ fontSize: 'var(--fs-body-sm)', color: 'var(--text-body)' }}>{v}</span>
+    <div key={k} style={dense
+      ? { display: 'block', padding: '9px 0', borderTop: '1px solid var(--line-hairline)' }
+      : { display: 'grid', gridTemplateColumns: '112px minmax(0, 1fr)', gap: 'var(--sp-3)', padding: '7px 0', borderTop: '1px solid var(--line-hairline)' }}>
+      <span style={{ display: dense ? 'block' : 'inline', marginBottom: dense ? 4 : 0, font: 'var(--type-label)', textTransform: 'uppercase', letterSpacing: 'var(--ls-label)', color: 'var(--text-faint)' }}>{k}</span>
+      <span style={{ display: dense ? 'block' : 'inline', fontSize: 'var(--fs-body-sm)', color: 'var(--text-body)' }}>{v}</span>
     </div>
   ) : null;
   return (

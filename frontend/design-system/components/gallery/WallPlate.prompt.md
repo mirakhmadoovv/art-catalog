@@ -7,3 +7,5 @@ Tombstone data for a work. Sits beside the image on the detail screen.
 ```
 
 Labels are uppercase micro-type in a fixed 112px column; the left edge carries a 2px brass rule.
+
+Below ~520px pass `dense` — the label moves above its value instead of holding a 112px column.

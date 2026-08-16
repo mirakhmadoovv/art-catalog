@@ -21,6 +21,7 @@
               "components/forms/**",
               "components/gallery/**",
               "components/navigation/**",
+              "ui_kits/catalog-mobile/**",
               "ui_kits/catalog/**"
             ],
             "message": "Import design-system components from 'index.js', not component internals."

@@ -13,6 +13,8 @@ export interface WallPlateProps {
   credit?: string;
   /** Extra label/value rows appended after the standard ones. */
   rows?: WallPlateRow[];
+  /** Stack the label above its value instead of the 112px label column — for narrow / mobile layouts. */
+  dense?: boolean;
   style?: React.CSSProperties;
 }
 export declare function WallPlate(props: WallPlateProps): JSX.Element;

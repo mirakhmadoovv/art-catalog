@@ -28,6 +28,7 @@ One surface is defined so far:
 | Surface | What it is | Where |
 | --- | --- | --- |
 | **Katalog (web)** | Public catalogue — faceted grid, work page, author page. Strapi-backed, locale uz | `ui_kits/catalog/` |
+| **Katalog (mobil)** | The same three screens at 390px — sheet filters, one-column grid, fixed action bar | `ui_kits/catalog-mobile/` |
 
 A curator-facing console (cataloguing, condition reports, image requests) is implied by the data
 model but was not described, so it has not been built.
@@ -132,6 +133,12 @@ difference. Cropping a work to fit a grid is not allowed.
 **Room for translation.** Russian runs 20–30% longer than Uzbek for the same string. Cards hold two
 lines of title open and push metadata to the card's bottom edge, so rows align whatever the locale.
 Titles are never truncated; the metadata line truncates instead.
+
+**Mobile.** One breakpoint, 390px. The filter rail becomes a full-height sheet with a sticky apply
+bar; the grid drops to one column with edge-to-edge frames and no reserved title height; `WallPlate`
+switches to `dense` (label above value); the work page's primary action is fixed to the bottom with
+84px of reserved content space; related works become a horizontal rail at 62% viewport width. The
+header is 56px and the page margin 16px. Frames keep the same uniform shape as on desktop.
 
 ## Corners, borders, cards
 
@@ -253,6 +260,10 @@ states, Multilingual).
 `ui_kits/catalog/` — the catalogue web product. `index.html` (click-through: grid → work → author),
 `App.jsx`, `Catalog.jsx`, `Work.jsx`, `Author.jsx`, `data.js` (6 works, 4 authors, 4 museums from
 the Strapi model, locale uz), `README.md`.
+
+`ui_kits/catalog-mobile/` — the same product at 390px, sharing `../catalog/data.js`.
+`MobileApp.jsx`, `MobileCatalog.jsx`, `FilterSheet.jsx`, `MobileWork.jsx`, `MobileAuthor.jsx`,
+`README.md`.
 
 `assets/` — empty; see the logo note above.
 
