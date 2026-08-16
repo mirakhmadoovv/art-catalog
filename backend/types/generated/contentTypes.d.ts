@@ -477,6 +477,12 @@ export interface ApiArtworkArtwork extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    featured_rank: Schema.Attribute.Integer &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     height_cm: Schema.Attribute.Decimal;
     image: Schema.Attribute.Media<'images'>;
     license: Schema.Attribute.String &

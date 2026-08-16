@@ -128,7 +128,16 @@ export async function getArtworks(
 ): Promise<Paginated<Artwork>> {
   const params: Record<string, string> = {
     locale,
-    sort: "painted_year:asc",
+    // Порядок первой страницы задаётся из админки полем `featured_rank`:
+    // 1 — первая работа, 2 — вторая и так далее, пустое поле — «не выделена».
+    // Направление `asc` выбрано не для красоты: в Postgres при ASC пустые
+    // значения уходят в конец сами, поэтому неотмеченные работы не всплывают
+    // наверх и их не нужно заполнять нулями (а ноль в нелокализуемом поле
+    // Strapi к тому же не разносит по локалям — см. CLAUDE.md).
+    // Два поля — только раздельными `sort[0]`/`sort[1]`: перечисление через
+    // запятую в одном `sort` Strapi 5 отвергает четырёхсотым.
+    "sort[0]": "featured_rank:asc",
+    "sort[1]": "painted_year:asc",
     "pagination[page]": String(Math.max(1, page)),
     "pagination[pageSize]": String(PAGE_SIZE),
     ...ARTWORK_POPULATE,

@@ -53,6 +53,14 @@
         }
       }
     },
+    "featured_rank": {
+      "type": "integer",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "popularity": {
       "type": "integer",
       "default": 0,
