@@ -8,16 +8,13 @@ import { imageRatio, imageUrl, type Artwork } from "@/lib/strapi";
  * Сетка работ. Все рамки одной формы (4/3), каждая работа вписана внутрь по
  * своим пропорциям — так ряды выравниваются, хотя набор идёт от 0.79:1 до 1.70:1.
  * Ломать это правило нельзя, иначе сетка поедет.
+ *
+ * Раскладка живёт в `.artwork-grid` (responsive.css): на телефоне у карточки
+ * убирается внутренний отступ и резерв под вторую строку заголовка.
  */
 export function ArtworkGrid({ artworks }: { artworks: Artwork[] }) {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-        gap: "var(--sp-6)",
-      }}
-    >
+    <div className="artwork-grid">
       {artworks.map((artwork) => (
         <Link
           key={artwork.documentId}

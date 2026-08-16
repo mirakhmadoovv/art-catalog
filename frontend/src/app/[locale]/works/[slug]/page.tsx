@@ -37,14 +37,9 @@ export default async function WorkPage({
 
   return (
     <article style={{ display: "grid", gap: "var(--sp-10)" }}>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 3fr) minmax(0, 2fr)",
-          gap: "var(--sp-8)",
-          alignItems: "start",
-        }}
-      >
+      {/* Раскладка в .work-layout: на узкой ширине колонки складываются,
+          иначе картина ужимается до трети экрана. */}
+      <div className="work-layout">
         <ImageFrame
           src={imageUrl(artwork.image) ?? undefined}
           alt={artwork.title}
@@ -58,6 +53,9 @@ export default async function WorkPage({
               подписывает их зашитыми по-русски «Техника» и «Размер», что на
               узбекской странице выглядело бы как смесь языков. Передаём те же
               данные через rows с подписями из словаря. */}
+          {/* Обёртка, а не className на компоненте: WallPlate не пробрасывает
+              лишние пропсы, className до разметки бы не доехал. */}
+          <div className="wall-plate">
           <WallPlate
             title={artwork.title}
             artist={artwork.author?.name}
@@ -80,6 +78,7 @@ export default async function WorkPage({
                 : []),
             ]}
           />
+          </div>
 
           {artwork.description && (
             <div>

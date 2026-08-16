@@ -25,7 +25,10 @@ export function CatalogPagination({ page, pageCount }: { page: number; pageCount
   };
 
   return (
-    <div style={{ display: "flex", justifyContent: "center", paddingTop: "var(--sp-6)" }}>
+    <div
+      className="catalog-pagination"
+      style={{ display: "flex", justifyContent: "center", paddingTop: "var(--sp-6)" }}
+    >
       <Pagination page={page} pages={pageCount} onChange={goTo} />
     </div>
   );

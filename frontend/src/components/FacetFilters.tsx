@@ -31,6 +31,11 @@ function hrefWith(active: ArtworkFilters, group: Group, slug: string | null) {
 /**
  * Панель фасетов. Сделана обычными ссылками, а не клиентским состоянием:
  * фильтр живёт в URL, страница рендерится на сервере и работает без JS.
+ *
+ * Ниже 1024px рейка превращается в шторку (макет —
+ * `design-system/ui_kits/catalog-mobile/FilterSheet.jsx`). Переключатель —
+ * нативный `<details>`, а не React-состояние: иначе фильтры перестали бы
+ * открываться с отключённым JS. Раскладка обеих раскладок — в responsive.css.
  */
 export async function FacetFilters({
   facets,
@@ -40,10 +45,20 @@ export async function FacetFilters({
   active: ArtworkFilters;
 }) {
   const t = await getTranslations();
-  const hasAny = GROUPS.some((group) => active[group]) || Boolean(active.search);
+  const chosen = GROUPS.filter((group) => active[group]).length;
+  const hasAny = chosen > 0 || Boolean(active.search);
 
   return (
-    <aside style={{ display: "grid", gap: "var(--sp-5)" }}>
+    <details className="facet-sheet">
+      {/* На десктопе прячется, панель раскрыта всегда. */}
+      <summary className="facet-sheet-summary">
+        <span>
+          {t("catalog.filters")}
+          {chosen > 0 ? ` · ${chosen}` : ""}
+        </span>
+      </summary>
+
+      <aside className="facet-sheet-panel" style={{ display: "grid", gap: "var(--sp-5)" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
         <h2 style={{ font: "var(--type-label)", letterSpacing: "var(--ls-label)", textTransform: "uppercase", color: "var(--text-muted)" }}>
           {t("catalog.filters")}
@@ -90,6 +105,7 @@ export async function FacetFilters({
           </div>
         </div>
       ))}
-    </aside>
+      </aside>
+    </details>
   );
 }

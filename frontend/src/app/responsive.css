@@ -1,0 +1,338 @@
+/* Адаптив витрины.
+
+   Спека — `design-system/ui_kits/catalog-mobile/`: Claude Design отдал мобильную
+   версию отдельным прототипом на 390px, а не адаптивными компонентами. То есть
+   это макет, а не готовое поведение: перекладывать на медиазапросы приходится здесь.
+
+   Компоненты дизайн-системы стилизованы инлайном, а инлайн выигрывает у таблицы
+   стилей. Поэтому в файле два разных приёма, и путать их не надо:
+
+   1. ПЕРЕОПРЕДЕЛЕНИЕ ТОКЕНОВ. Компоненты читают размеры через `var(--…)`, а
+      подстановка переменной вычисляется в момент использования — значит правка
+      под `@media` доезжает внутрь инлайн-стиля сама, без `!important`.
+      Так чинятся отступы шапки и шкала кеглей.
+
+   2. ТОЧЕЧНЫЙ `!important`. Только там, куда токеном не дотянуться: значение
+      зашито в компонент числом. Каждый такой случай ниже подписан.
+
+   Брейкпоинты выбраны по замерам, а не по круглым числам:
+   - 1024px — ниже неё рейка фильтров и сетка карточек не уживаются: на 768px
+     сетка вырождалась в одну колонку рядом с рейкой;
+   - 640px — ниже неё каталогу не хватает места на две колонки (нужно ≥628px),
+     а шапке дизайн-системы — на один ряд (нужно ≥617px). */
+
+/* ---------- Телефон: токены ---------- */
+
+@media (max-width: 640px) {
+  :root {
+    /* 48px полей на 375px экрана — четверть ширины. Макет говорит 16px. */
+    --page-margin: 16px;
+    --header-h: 56px;
+
+    /* Дисплейная шкала рассчитана на десктоп: 56px заголовок съедал 132px
+       высоты под именем из пятнадцати букв. Узбекские названия бывают длиннее
+       вдвое, а по правилу дизайн-системы их нельзя обрезать — значит уменьшаем
+       кегль, а не строку. Композитные роли (--type-title и другие) ссылаются
+       на эти же переменные и подтягиваются следом. */
+    --fs-display-1: 44px;
+    --fs-display-2: 32px;
+    --fs-display-3: 26px;
+    --fs-title-1: 23px;
+  }
+}
+
+/* ---------- Каркас страницы ---------- */
+
+.page-main {
+  max-width: var(--content-max, 1280px);
+  margin: 0 auto;
+  padding: var(--sp-8) var(--sp-6);
+}
+
+@media (max-width: 640px) {
+  .page-main {
+    padding: var(--sp-5) var(--page-margin);
+  }
+}
+
+/* ---------- Каталог: рейка + сетка ---------- */
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+/* Ниже 1024px рейка уезжает в шторку, а каталог занимает всю ширину.
+   На планшете это заодно возвращает сетке вторую колонку. */
+@media (max-width: 1023px) {
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+}
+
+/* ---------- Страница работы ---------- */
+
+.work-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+/* На 375px эта сетка давала картину 126×70 — 34% ширины экрана на странице,
+   которая ради картины и существует. Ниже 900px колонки складываются. */
+@media (max-width: 899px) {
+  .work-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+}
+
+/* ---------- Карточки ---------- */
+
+.artwork-grid {
+  display: grid;
+  /* min() вместо голых 280px: на 320px (iPhone SE) фиксированный минимум
+     распирал сетку за пределы экрана. */
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--sp-6);
+}
+
+@media (max-width: 640px) {
+  .artwork-grid {
+    gap: var(--sp-5);
+  }
+
+  /* (2) Зашито в ArtworkCard числом.
+     Внутренний отступ карточки: в одну колонку рамке незачем отступать
+     от края — макет ставит рамки от поля до поля. */
+  .artwork-grid > a > article {
+    padding: 0 !important;
+  }
+
+  /* (2) Зашито в ArtworkCard как reserveTitleLines={2}.
+     Две строки под заголовок держатся, чтобы ряды сетки выравнивались.
+     В одну колонку выравнивать не с чем, и резерв превращается в дыру. */
+  .artwork-grid h3 {
+    min-height: 0 !important;
+  }
+}
+
+/* ---------- Табличка работы ---------- */
+
+/* (2) Зашито в WallPlate как `gridTemplateColumns: '112px minmax(0, 1fr)'`.
+   У компонента есть проп `dense` ровно для этого случая, но выбрать его
+   нужно на сервере, где ширины экрана ещё нет. Поэтому тот же эффект —
+   подпись над значением — воспроизводится стилями.
+   Замерено: без этого колонка значений схлопывалась в 0px и данные
+   переставали быть видны вовсе. */
+@media (max-width: 899px) {
+  .wall-plate > div > div[style*="grid"] {
+    display: block !important;
+    padding: 9px 0 !important;
+  }
+
+  .wall-plate > div > div[style*="grid"] > span:first-child {
+    display: block !important;
+    margin-bottom: 4px;
+  }
+}
+
+/* ---------- Шапка ---------- */
+
+/* Обе шапки рендерятся всегда, показывает одну CSS. Через JS определять
+   ширину нельзя: разметка собирается на сервере, где вьюпорта нет, и
+   несовпадение всплыло бы при гидрации.
+
+   `display: contents`, а не `block`: NavBar внутри — липкий, а обёртка с
+   собственным боксом стала бы ему родителем ровно своей высоты, и ездить
+   ему было бы негде — шапка отлипла бы молча. `contents` бокс не создаёт,
+   так что для NavBar ничего не меняется. Класс на сам NavBar повесить
+   нельзя: он не принимает ни className, ни остаточные пропсы. */
+.site-nav-desktop {
+  display: contents;
+}
+
+.site-nav-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .site-nav-desktop {
+    display: none;
+  }
+
+  .site-nav-mobile {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+  }
+
+  /* Полоса шапки — это <summary>, она же переключатель меню. */
+  .site-nav-mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    height: var(--header-h);
+    padding: 0 var(--page-margin);
+    background: rgba(11, 9, 7, 0.9);
+    backdrop-filter: var(--blur-chrome);
+    -webkit-backdrop-filter: var(--blur-chrome);
+    border-bottom: 1px solid var(--line-hairline);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .site-nav-mobile-bar::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-nav-burger {
+    display: grid;
+    gap: 4px;
+    width: 20px;
+    flex: 0 0 auto;
+    /* Полоски рисуем сами — глиф из Icon тянется с unpkg.com, и без сети
+       навигация осталась бы без видимой кнопки. */
+  }
+
+  .site-nav-burger > span {
+    display: block;
+    height: 1px;
+    background: var(--parchment-200);
+    transition: background var(--transition-base);
+  }
+
+  .site-nav-mobile[open] .site-nav-burger > span {
+    background: var(--brass-300);
+  }
+
+  /* Панель под шапкой, а не поверх неё: иначе меню перекрыло бы собственную
+     кнопку и закрыть его без JS было бы нечем. */
+  .site-nav-mobile[open] .site-nav-drawer {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    bottom: 0;
+    width: 82%;
+    max-width: 320px;
+    z-index: var(--z-overlay);
+    padding: var(--sp-5) var(--page-margin);
+    background: var(--espresso-700);
+    background-image: var(--texture-paper);
+    border-right: 1px solid var(--gild-line);
+    box-shadow: var(--shadow-overlay);
+  }
+}
+
+/* ---------- Шторка фильтров ---------- */
+
+/* Открывается нативным <details>, без клиентского состояния: фильтры на
+   витрине живут в URL и работают с отключённым JS — терять это из-за
+   оформления не хочется. Побочная выгода: переход по фасету перезагружает
+   страницу, и шторка закрывается сама. */
+
+.facet-sheet-summary {
+  display: none;
+}
+
+/* Ниже 1024px рейка превращается в шторку. */
+@media (max-width: 1023px) {
+  .facet-sheet-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: 12px var(--sp-4);
+    border: 1px solid var(--line-soft);
+    background: var(--surface-card);
+    color: var(--text-body);
+    font: var(--type-label);
+    letter-spacing: var(--ls-label);
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+    /* Тач-таргет: макет требует не меньше 38px. */
+    min-height: 44px;
+  }
+
+  .facet-sheet-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .facet-sheet[open] .facet-sheet-summary {
+    border-color: var(--gild-line-strong);
+    color: var(--text-accent);
+  }
+
+  /* Панель начинается под липкой шапкой, а не от самого верха: так кнопка
+     остаётся видимой и повторное нажатие закрывает шторку. Полноэкранная
+     панель из макета перекрыла бы собственный переключатель, и закрыть её
+     без JS стало бы нечем. */
+  .facet-sheet[open] .facet-sheet-panel {
+    position: fixed;
+    top: calc(var(--header-h) + 68px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-overlay);
+    overflow-y: auto;
+    padding: var(--sp-5) var(--page-margin) var(--sp-8);
+    background: var(--ink-900, var(--surface-page));
+    background-image: var(--texture-paper);
+    border-top: 1px solid var(--gild-line);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  /* Заголовок рейки в шторке не нужен: его несёт сама кнопка. Ссылка
+     «сбросить» из этого же ряда остаётся. */
+  .facet-sheet-panel > div:first-child h2 {
+    display: none;
+  }
+
+  /* Чипы фасетов — основная зона попадания пальцем в шторке. */
+  .facet-sheet-panel a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* На десктопе <details> не нужен: рейка просто стоит на месте, независимо
+   от того, «раскрыт» элемент или нет.
+
+   Прячут содержимое закрытого <details> два разных механизма, и перекрыть
+   надо оба, иначе рейка пропадает молча — на чём я и попался:
+   - старые браузерыгасят детей через display в UA-стилях;
+   - свежий Chrome — через `::details-content { content-visibility: hidden }`,
+     и до него `display` на ребёнке уже не достаёт.
+   Правило с неизвестным псевдоэлементом браузер просто пропустит, так что
+   держать оба безопасно. */
+@media (min-width: 1024px) {
+  .facet-sheet-panel {
+    display: grid !important;
+  }
+
+  .facet-sheet::details-content {
+    content-visibility: visible !important;
+  }
+}
+
+/* ---------- Тач-таргеты ---------- */
+
+/* (2) Зашито в Pagination как 34px и в LanguageSwitcher как padding 6px/11px.
+   Ниже рекомендованных 44px, а это основная навигация каталога. */
+@media (max-width: 640px) {
+  .catalog-pagination button {
+    min-width: 44px !important;
+    height: 44px !important;
+  }
+
+  .site-nav-drawer button {
+    min-height: 40px;
+  }
+}

@@ -41,14 +41,7 @@ export default async function CatalogPage({
   const narrowed = Object.values(filters).some(Boolean);
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 220px) minmax(0, 1fr)",
-        gap: "var(--sp-8)",
-        alignItems: "start",
-      }}
-    >
+    <div className="catalog-layout">
       <FacetFilters facets={facets} active={filters} />
 
       <section style={{ display: "grid", gap: "var(--sp-6)" }}>

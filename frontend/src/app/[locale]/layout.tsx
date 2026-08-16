@@ -7,6 +7,7 @@ import { Cormorant_Garamond, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/goog
 import { routing } from "@/i18n/routing";
 import { SiteNav } from "@/components/SiteNav";
 import "../design-system.css";
+import "../responsive.css";
 
 // Кириллица нужна для русской локали, латиница — для узбекской и английской.
 const cormorant = Cormorant_Garamond({
@@ -65,9 +66,9 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider>
           <SiteNav />
-          <main style={{ maxWidth: "var(--container-wide, 1280px)", margin: "0 auto", padding: "var(--sp-8) var(--sp-6)" }}>
-            {children}
-          </main>
+          {/* Ширина и отступы переехали в .page-main: на телефоне они другие,
+              а медиазапросом инлайн-стиль не перебить. */}
+          <main className="page-main">{children}</main>
         </NextIntlClientProvider>
       </body>
     </html>
